@@ -1,5 +1,41 @@
 package view;
 
+import model.KeaktifanInfo;
+import model.KelasInfo;
+import model.KstDetailInfo;
+import model.MahasiswaWaliInfo;
+import model.NilaiInfo;
+import model.PengumpulanInfo;
+import model.PertemuanInfo;
+import model.PresensiInfo;
+import model.ProfilDosen;
+import model.SkalaNilai;
+import model.TugasInfo;
+import viewmodel.BaseViewModel;
+import viewmodel.DosenViewModel;
+import viewmodel.Item;
+import viewmodel.KeaktifanViewModel;
+import viewmodel.NilaiAkhirViewModel;
+import viewmodel.PerwalianViewModel;
+import viewmodel.PertemuanViewModel;
+import viewmodel.PresensiViewModel;
+import viewmodel.ProfilViewModel;
+import viewmodel.TugasViewModel;
+
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JComboBox;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
+import java.awt.Color;
+import java.io.File;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * SIAKAD - Dosen
  * Form GUI NetBeans (drag & drop) - responsive (GridBagLayout/BorderLayout), ukuran awal 1920 x 1080.
@@ -11,6 +47,21 @@ public class DosenFrame extends javax.swing.JFrame {
         initComponents();
         setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
         Tema.pasangScroll(this);
+        pasangAksiLogout();
+        hubungkanSesi();
+    }
+
+    /** Menghubungkan frame dengan ViewModel dosen berdasarkan sesi login aktif. */
+    private void hubungkanSesi() {
+        try {
+            hubungkan(DosenViewModel.dariSesiAktif());
+        } catch (RuntimeException e) {
+            lblUser.setText("Sesi tidak ditemukan");
+            lblRole.setText("Sistem Informasi Akademik - Dosen");
+            JOptionPane.showMessageDialog(this,
+                    "Gagal memuat data dosen:\n" + e.getMessage(),
+                    "Sesi Dosen", JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     /**
@@ -3052,9 +3103,779 @@ public class DosenFrame extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
+    // ==================== MVVM: BINDING VIEW <-> VIEWMODEL ====================
+    private DosenViewModel vm;
+    private boolean sudahTerhubung;
+    private boolean mengisiKomponen;
+    private final List<Integer> idKstTabel = new ArrayList<>();
+    private final List<Integer> idPertemuanTabel = new ArrayList<>();
+    private final List<Integer> idTugasTabel = new ArrayList<>();
+    private final List<Integer> idPengumpulanTabel = new ArrayList<>();
+    private final List<Integer> idKeaktifanTabel = new ArrayList<>();
+
+    /**
+     * Menghubungkan komponen view dengan ViewModel Dosen.
+     * Semua logika bisnis tetap berada di ViewModel/Model; method ini hanya
+     * memindahkan data dan meneruskan aksi dari tombol.
+     */
+    public void hubungkan(DosenViewModel viewModel) {
+        if (sudahTerhubung) {
+            return;
+        }
+        sudahTerhubung = true;
+        this.vm = viewModel;
+
+        lblUser.setText(vm.getSession().getNama());
+        lblRole.setText("Sistem Informasi Akademik - Dosen");
+
+        vm.getDashboard().tambahPendengar(this::segarkanDashboard);
+        vm.getPerwalian().tambahPendengar(this::segarkanPerwalian);
+        vm.getPertemuan().tambahPendengar(this::segarkanPertemuan);
+        vm.getPresensi().tambahPendengar(this::segarkanPresensi);
+        vm.getTugas().tambahPendengar(this::segarkanTugas);
+        vm.getNilaiAkhir().tambahPendengar(this::segarkanNilaiAkhir);
+        vm.getKeaktifan().tambahPendengar(this::segarkanKeaktifan);
+        vm.getProfil().tambahPendengar(this::segarkanProfil);
+
+        cmbStatusPerwalian.setModel(new DefaultComboBoxModel<>(
+                vm.getPerwalian().getOpsiStatus().toArray(new String[0])));
+        cmbStatusPerwalian.setSelectedItem(vm.getPerwalian().getStatusFilter());
+
+        // ---------- Aksi combo ----------
+        cmbPeriode.addActionListener(e -> {
+            if (mengisiKomponen) return;
+            Integer id = idCombo(cmbPeriode);
+            if (id != null) vm.getPerwalian().pilihPeriode(id);
+        });
+        cmbStatusPerwalian.addActionListener(e -> {
+            if (mengisiKomponen) return;
+            Object nilai = cmbStatusPerwalian.getSelectedItem();
+            if (nilai != null) vm.getPerwalian().pilihStatus(nilai.toString());
+        });
+        cmbKelas.addActionListener(e -> {
+            if (mengisiKomponen) return;
+            Integer id = idCombo(cmbKelas);
+            if (id != null) vm.getPertemuan().pilihKelas(id);
+        });
+        cmbKelas2.addActionListener(e -> {
+            if (mengisiKomponen) return;
+            Integer id = idCombo(cmbKelas2);
+            if (id != null) vm.getPresensi().pilihKelas(id);
+        });
+        cmbPertemuan.addActionListener(e -> {
+            if (mengisiKomponen) return;
+            Integer id = idCombo(cmbPertemuan);
+            if (id != null) vm.getPresensi().pilihPertemuan(id);
+        });
+        cmbKelas3.addActionListener(e -> {
+            if (mengisiKomponen) return;
+            Integer id = idCombo(cmbKelas3);
+            if (id != null) vm.getTugas().pilihKelas(id);
+        });
+        cmbKelas4.addActionListener(e -> {
+            if (mengisiKomponen) return;
+            Integer id = idCombo(cmbKelas4);
+            if (id != null) vm.getNilaiAkhir().pilihKelas(id);
+        });
+        cmbMahasiswa.addActionListener(e -> {
+            if (mengisiKomponen) return;
+            Integer id = idCombo(cmbMahasiswa);
+            if (id != null) vm.getKeaktifan().pilihMahasiswa(id);
+        });
+        cmbPeriode2.addActionListener(e -> {
+            if (mengisiKomponen) return;
+            Integer id = idCombo(cmbPeriode2);
+            if (id != null) vm.getKeaktifan().pilihPeriode(id);
+        });
+
+        // ---------- Aksi tabel ----------
+        tblDaftarKstMahasiswaWali.getSelectionModel().addListSelectionListener(e -> {
+            if (e.getValueIsAdjusting() || mengisiKomponen) return;
+            int baris = tblDaftarKstMahasiswaWali.getSelectedRow();
+            if (baris >= 0 && baris < idKstTabel.size()) {
+                vm.getPerwalian().pilihKst(idKstTabel.get(baris));
+            }
+        });
+        tblDaftarPertemuan.getSelectionModel().addListSelectionListener(e -> {
+            if (e.getValueIsAdjusting() || mengisiKomponen) return;
+            int baris = tblDaftarPertemuan.getSelectedRow();
+            if (baris >= 0 && baris < idPertemuanTabel.size()) {
+                vm.getPertemuan().pilihPertemuan(idPertemuanTabel.get(baris));
+            }
+        });
+        tblPresensiMahasiswa.getSelectionModel().addListSelectionListener(e -> {
+            if (e.getValueIsAdjusting() || mengisiKomponen) return;
+            int baris = tblPresensiMahasiswa.getSelectedRow();
+            if (baris >= 0) vm.getPresensi().pilihBaris(baris);
+        });
+        tblDaftarTugas.getSelectionModel().addListSelectionListener(e -> {
+            if (e.getValueIsAdjusting() || mengisiKomponen) return;
+            int baris = tblDaftarTugas.getSelectedRow();
+            if (baris >= 0 && baris < idTugasTabel.size()) {
+                vm.getTugas().pilihTugas(idTugasTabel.get(baris));
+            }
+        });
+        tblPengumpulan.getSelectionModel().addListSelectionListener(e -> {
+            if (e.getValueIsAdjusting() || mengisiKomponen) return;
+            int baris = tblPengumpulan.getSelectedRow();
+            if (baris >= 0) vm.getTugas().pilihPengumpulan(baris);
+        });
+        tblNilaiMahasiswa.getSelectionModel().addListSelectionListener(e -> {
+            if (e.getValueIsAdjusting() || mengisiKomponen) return;
+            int baris = tblNilaiMahasiswa.getSelectedRow();
+            if (baris >= 0) vm.getNilaiAkhir().pilihBaris(baris);
+        });
+        tblDaftarKeaktifan.getSelectionModel().addListSelectionListener(e -> {
+            if (e.getValueIsAdjusting() || mengisiKomponen) return;
+            int baris = tblDaftarKeaktifan.getSelectedRow();
+            if (baris >= 0 && baris < idKeaktifanTabel.size()) {
+                vm.getKeaktifan().pilih(idKeaktifanTabel.get(baris));
+            }
+        });
+
+        // Insert / klik kanan = mode data baru pada tabel master-detail.
+        pasangAksiBaru(tblDaftarPertemuan, "Pertemuan Baru", () -> vm.getPertemuan().baru());
+        pasangAksiBaru(tblDaftarTugas, "Tugas Baru", () -> vm.getTugas().baru());
+        pasangAksiBaru(tblDaftarKeaktifan, "Keaktifan Baru", () -> vm.getKeaktifan().baru());
+
+        // ---------- Aksi tombol ----------
+        btnSetujui.addActionListener(e -> vm.getPerwalian().setujui(txaCatatanWali.getText()));
+        btnTolak.addActionListener(e -> vm.getPerwalian().tolak(txaCatatanWali.getText()));
+
+        btnSimpanPertemuan.addActionListener(e -> vm.getPertemuan().simpan(
+                keInt(txtPertemuanKe.getText()),
+                txtTanggalYyyyMmDd.getText(),
+                String.valueOf(cmbStatusAbsen.getSelectedItem()),
+                txtWaktuBuka.getText(),
+                txtWaktuTutup.getText(),
+                txaMateri.getText()
+        ));
+        btnBukaAbsen.addActionListener(e -> vm.getPertemuan().bukaAbsen());
+        btnTutupAbsen.addActionListener(e -> vm.getPertemuan().tutupAbsen());
+
+        btnSimpanPresensi.addActionListener(e -> {
+            Object status = cmbUbahStatus.getSelectedItem();
+            vm.getPresensi().simpan(status == null ? "" : status.toString(), txtKeterangan.getText());
+        });
+
+        btnSimpanTugas.addActionListener(e -> {
+            Object tipe = cmbTipePengumpulan.getSelectedItem();
+            vm.getTugas().simpanTugas(
+                    txtJudul.getText(),
+                    txtDeadlineYyyyMmDdHhMm.getText(),
+                    txtBobot.getText(),
+                    tipe == null ? "" : tipe.toString(),
+                    txtFormatFile.getText(),
+                    txtMaxSizeMb.getText(),
+                    txaDeskripsi.getText()
+            );
+        });
+        btnHapus.addActionListener(e -> {
+            if (vm.getTugas().getTugasTerpilih() != null
+                    && konfirmasi("Hapus tugas ini beserta semua pengumpulannya?")) {
+                vm.getTugas().hapusTugas();
+            }
+        });
+        btnSimpanNilaiTugas.addActionListener(e ->
+                vm.getTugas().simpanNilai(txtNilai.getText(), txtKomentar.getText()));
+        btnBukaFile.addActionListener(e -> bukaFileTugas());
+
+        btnSimpanDraft.addActionListener(e ->
+                vm.getNilaiAkhir().simpanDraft(txtNilaiAngka.getText()));
+        btnKunciNilai.addActionListener(e -> {
+            if (konfirmasi("Kunci semua nilai draft pada kelas ini? Nilai yang dikunci tidak dapat diubah lagi.")) {
+                vm.getNilaiAkhir().kunciNilai();
+            }
+        });
+        txtNilaiAngka.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            @Override public void insertUpdate(javax.swing.event.DocumentEvent e) {
+                perbaruiPreviewGrade();
+            }
+            @Override public void removeUpdate(javax.swing.event.DocumentEvent e) {
+                perbaruiPreviewGrade();
+            }
+            @Override public void changedUpdate(javax.swing.event.DocumentEvent e) {
+                perbaruiPreviewGrade();
+            }
+        });
+
+        btnSimpan.addActionListener(e -> {
+            Object tingkat = cmbTingkat.getSelectedItem();
+            vm.getKeaktifan().simpan(
+                    txtNamaKegiatan.getText(),
+                    tingkat == null ? "" : tingkat.toString(),
+                    txtPoin.getText()
+            );
+        });
+        btnHapus2.addActionListener(e -> {
+            if (vm.getKeaktifan().getTerpilih() != null
+                    && konfirmasi("Hapus data keaktifan ini?")) {
+                vm.getKeaktifan().hapus();
+            }
+        });
+
+        btnSimpanProfil.addActionListener(e ->
+                vm.getProfil().simpanProfil(txtEmail.getText(), txtNoHp.getText()));
+        btnGantiPassword.addActionListener(e -> {
+            vm.getProfil().gantiPassword(
+                    new String(pwdPasswordLama.getPassword()),
+                    new String(pwdPasswordBaru.getPassword()),
+                    new String(pwdKonfirmasiPassword.getPassword())
+            );
+            if (!vm.getProfil().isError()) {
+                pwdPasswordLama.setText("");
+                pwdPasswordBaru.setText("");
+                pwdKonfirmasiPassword.setText("");
+            }
+        });
+
+        // Muat seluruh data setelah semua listener dan aksi terpasang.
+        vm.muatSemua();
+    }
+
+    private void pasangAksiLogout() {
+        btnLogout.addActionListener(e -> {
+            if (!konfirmasi("Keluar dari aplikasi?")) return;
+            util.Session.clear();
+            dispose();
+            new LoginForm().setVisible(true);
+        });
+    }
+
+    private void segarkanDashboard() {
+        var d = vm.getDashboard();
+        lblStatKelasDiampu.setText(String.valueOf(d.getJumlahKelas()));
+        lblStatMahasiswaWali.setText(String.valueOf(d.getJumlahMahasiswaWali()));
+        lblStatPerwalianMenunggu.setText(String.valueOf(d.getJumlahPerwalianMenunggu()));
+        lblStatTugasAktif.setText(String.valueOf(d.getJumlahTugasAktif()));
+
+        List<Object[]> baris = new ArrayList<>();
+        for (KelasInfo k : d.getJadwal()) {
+            baris.add(new Object[]{
+                    k.kodeMk(), k.namaMk(), k.namaKelas(), k.hari(),
+                    k.jam(), k.ruang(), k.terisi()
+            });
+        }
+        isiTabel(tblJadwalMengajar,
+                new String[]{"Kode MK", "Matakuliah", "Kelas", "Hari", "Jam", "Ruang", "Terisi"},
+                baris);
+    }
+
+    private void segarkanPerwalian() {
+        PerwalianViewModel p = vm.getPerwalian();
+
+        mengisiKomponen = true;
+        try {
+            isiCombo(cmbPeriode, p.getOpsiPeriode(), p.getPeriodeId(), null);
+            cmbStatusPerwalian.setSelectedItem(p.getStatusFilter());
+        } finally {
+            mengisiKomponen = false;
+        }
+
+        List<Object[]> baris = new ArrayList<>();
+        idKstTabel.clear();
+        for (MahasiswaWaliInfo r : p.getDaftar()) {
+            baris.add(new Object[]{
+                    r.nim(), r.nama(), r.angkatan(), r.totalSks(), r.batasSks(),
+                    r.statusPerwalian(), r.statusSemesterLabel()
+            });
+            idKstTabel.add(r.kstId());
+        }
+
+        mengisiKomponen = true;
+        try {
+            isiTabel(tblDaftarKstMahasiswaWali,
+                    new String[]{"NIM", "Nama", "Angkatan", "Total SKS", "Batas SKS",
+                            "Status Perwalian", "Status Semester"},
+                    baris);
+            pilihBarisTabel(tblDaftarKstMahasiswaWali,
+                    p.getTerpilih() == null ? -1 : idKstTabel.indexOf(p.getTerpilih().kstId()));
+        } finally {
+            mengisiKomponen = false;
+        }
+
+        List<Object[]> detail = new ArrayList<>();
+        for (KstDetailInfo r : p.getDetail()) {
+            detail.add(new Object[]{
+                    r.kodeMk(), r.namaMk(), r.sks(), r.namaKelas(), r.jadwal()
+            });
+        }
+        isiTabel(tblDetailKst,
+                new String[]{"Kode MK", "Matakuliah", "SKS", "Kelas", "Jadwal"},
+                detail);
+
+        txaCatatanWali.setText(p.getCatatanTerpilih());
+        tampilkanPesan(lblKosongPerwalian, p);
+        btnSetujui.setEnabled(p.getTerpilih() != null);
+        btnTolak.setEnabled(p.getTerpilih() != null);
+    }
+
+    private void segarkanPertemuan() {
+        PertemuanViewModel p = vm.getPertemuan();
+
+        mengisiKomponen = true;
+        try {
+            isiCombo(cmbKelas, p.getOpsiKelas(), p.getKelasId(), null);
+        } finally {
+            mengisiKomponen = false;
+        }
+
+        List<Object[]> baris = new ArrayList<>();
+        idPertemuanTabel.clear();
+        for (PertemuanInfo r : p.getDaftar()) {
+            baris.add(new Object[]{
+                    r.pertemuanKe(), formatTanggal(r.tanggal()), r.materi(),
+                    r.statusAbsen(), formatWaktu(r.waktuBuka()), formatWaktu(r.waktuTutup())
+            });
+            idPertemuanTabel.add(r.id());
+        }
+
+        mengisiKomponen = true;
+        try {
+            isiTabel(tblDaftarPertemuan,
+                    new String[]{"Ke", "Tanggal", "Materi", "Status Absen", "Buka", "Tutup"},
+                    baris);
+            pilihBarisTabel(tblDaftarPertemuan,
+                    p.getTerpilih() == null ? -1 : idPertemuanTabel.indexOf(p.getTerpilih().id()));
+        } finally {
+            mengisiKomponen = false;
+        }
+
+        PertemuanInfo t = p.getTerpilih();
+        if (t == null) {
+            txtPertemuanKe.setText("");
+            txtTanggalYyyyMmDd.setText("");
+            cmbStatusAbsen.setSelectedIndex(0);
+            txtWaktuBuka.setText("");
+            txtWaktuTutup.setText("");
+            txaMateri.setText("");
+        } else {
+            txtPertemuanKe.setText(String.valueOf(t.pertemuanKe()));
+            txtTanggalYyyyMmDd.setText(formatTanggal(t.tanggal()));
+            cmbStatusAbsen.setSelectedItem(t.statusAbsen());
+            txtWaktuBuka.setText(formatWaktu(t.waktuBuka()));
+            txtWaktuTutup.setText(formatWaktu(t.waktuTutup()));
+            txaMateri.setText(t.materi());
+        }
+
+        tampilkanPesan(lblPengisiPertemuan, p);
+        btnBukaAbsen.setEnabled(t != null);
+        btnTutupAbsen.setEnabled(t != null);
+    }
+
+    private void segarkanPresensi() {
+        PresensiViewModel p = vm.getPresensi();
+
+        mengisiKomponen = true;
+        try {
+            isiCombo(cmbKelas2, p.getOpsiKelas(), p.getKelasId(), null);
+            isiCombo(cmbPertemuan, p.getOpsiPertemuan(), p.getPertemuanId(), null);
+        } finally {
+            mengisiKomponen = false;
+        }
+
+        lblStatHadir.setText(String.valueOf(p.getStatistik().hadir()));
+        lblStatIzin.setText(String.valueOf(p.getStatistik().izin()));
+        lblStatSakit.setText(String.valueOf(p.getStatistik().sakit()));
+        lblStatAlpa.setText(String.valueOf(p.getStatistik().alpa()));
+
+        List<Object[]> baris = new ArrayList<>();
+        int barisTerpilih = -1;
+        for (int i = 0; i < p.getDaftar().size(); i++) {
+            PresensiInfo r = p.getDaftar().get(i);
+            baris.add(new Object[]{
+                    r.nim(), r.nama(), r.status() == null ? "" : r.status(),
+                    formatWaktu(r.waktuAbsen()), r.keterangan()
+            });
+            if (p.getTerpilih() != null && r.mahasiswaId() == p.getTerpilih().mahasiswaId()) {
+                barisTerpilih = i;
+            }
+        }
+
+        mengisiKomponen = true;
+        try {
+            isiTabel(tblPresensiMahasiswa,
+                    new String[]{"NIM", "Nama", "Status", "Waktu Absen", "Keterangan"},
+                    baris);
+            pilihBarisTabel(tblPresensiMahasiswa, barisTerpilih);
+        } finally {
+            mengisiKomponen = false;
+        }
+
+        PresensiInfo terpilih = p.getTerpilih();
+        if (terpilih == null) {
+            cmbUbahStatus.setSelectedItem("alpa");
+            txtKeterangan.setText("");
+        } else {
+            cmbUbahStatus.setSelectedItem(terpilih.status() == null ? "alpa" : terpilih.status());
+            txtKeterangan.setText(terpilih.keterangan());
+        }
+
+        tampilkanPesan(lblKosongPresensi, p);
+        btnSimpanPresensi.setEnabled(terpilih != null);
+    }
+
+    private void segarkanTugas() {
+        TugasViewModel t = vm.getTugas();
+
+        mengisiKomponen = true;
+        try {
+            isiCombo(cmbKelas3, t.getOpsiKelas(), t.getKelasId(), null);
+        } finally {
+            mengisiKomponen = false;
+        }
+
+        List<Object[]> barisTugas = new ArrayList<>();
+        idTugasTabel.clear();
+        for (TugasInfo r : t.getDaftarTugas()) {
+            barisTugas.add(new Object[]{
+                    r.judul(), formatWaktu(r.deadline()), desimal(r.bobot()),
+                    r.tipePengumpulan(), r.terkumpul()
+            });
+            idTugasTabel.add(r.id());
+        }
+
+        mengisiKomponen = true;
+        try {
+            isiTabel(tblDaftarTugas,
+                    new String[]{"Judul", "Deadline", "Bobot", "Tipe", "Terkumpul"},
+                    barisTugas);
+            pilihBarisTabel(tblDaftarTugas,
+                    t.getTugasTerpilih() == null ? -1 : idTugasTabel.indexOf(t.getTugasTerpilih().id()));
+        } finally {
+            mengisiKomponen = false;
+        }
+
+        TugasInfo tugas = t.getTugasTerpilih();
+        if (tugas == null) {
+            txtJudul.setText("");
+            txtDeadlineYyyyMmDdHhMm.setText("");
+            txtBobot.setText("");
+            cmbTipePengumpulan.setSelectedItem("file");
+            txtFormatFile.setText("");
+            txtMaxSizeMb.setText("");
+            txaDeskripsi.setText("");
+        } else {
+            txtJudul.setText(tugas.judul());
+            txtDeadlineYyyyMmDdHhMm.setText(formatWaktu(tugas.deadline()));
+            txtBobot.setText(desimal(tugas.bobot()));
+            cmbTipePengumpulan.setSelectedItem(tugas.tipePengumpulan());
+            txtFormatFile.setText(tugas.formatFile());
+            txtMaxSizeMb.setText(tugas.maxSizeMb() == null ? "" : String.valueOf(tugas.maxSizeMb()));
+            txaDeskripsi.setText(tugas.deskripsi());
+        }
+
+        List<Object[]> barisPengumpulan = new ArrayList<>();
+        idPengumpulanTabel.clear();
+        int barisTerpilih = -1;
+        for (int i = 0; i < t.getPengumpulan().size(); i++) {
+            PengumpulanInfo r = t.getPengumpulan().get(i);
+            barisPengumpulan.add(new Object[]{
+                    r.nim(), r.nama(), formatWaktu(r.waktuKirim()), r.status(),
+                    r.berkasAtauJawaban(), desimal(r.nilai())
+            });
+            idPengumpulanTabel.add(r.id());
+            if (t.getPengumpulanTerpilih() != null
+                    && r.id() == t.getPengumpulanTerpilih().id()) {
+                barisTerpilih = i;
+            }
+        }
+
+        mengisiKomponen = true;
+        try {
+            isiTabel(tblPengumpulan,
+                    new String[]{"NIM", "Nama", "Waktu Kirim", "Status", "File / Jawaban", "Nilai"},
+                    barisPengumpulan);
+            pilihBarisTabel(tblPengumpulan, barisTerpilih);
+        } finally {
+            mengisiKomponen = false;
+        }
+
+        if (t.getPengumpulanTerpilih() == null) {
+            txtNilai.setText("");
+            txtKomentar.setText("");
+        } else {
+            txtNilai.setText(desimal(t.getPengumpulanTerpilih().nilai()));
+            txtKomentar.setText(t.getPengumpulanTerpilih().komentar());
+        }
+
+        tampilkanPesan(lblPengisiTugas, t);
+        btnHapus.setEnabled(tugas != null);
+        btnSimpanNilaiTugas.setEnabled(t.getPengumpulanTerpilih() != null);
+        btnBukaFile.setEnabled(t.getFilePathTerpilih() != null);
+    }
+
+    private void segarkanNilaiAkhir() {
+        NilaiAkhirViewModel n = vm.getNilaiAkhir();
+
+        mengisiKomponen = true;
+        try {
+            isiCombo(cmbKelas4, n.getOpsiKelas(), n.getKelasId(), null);
+        } finally {
+            mengisiKomponen = false;
+        }
+
+        List<Object[]> baris = new ArrayList<>();
+        int barisTerpilih = -1;
+        for (int i = 0; i < n.getDaftar().size(); i++) {
+            NilaiInfo r = n.getDaftar().get(i);
+            baris.add(new Object[]{
+                    r.nim(), r.nama(), desimal(r.nilaiAngka()),
+                    r.grade() == null ? "" : r.grade(),
+                    r.status() == null ? "" : r.status()
+            });
+            if (n.getTerpilih() != null && r.mahasiswaId() == n.getTerpilih().mahasiswaId()) {
+                barisTerpilih = i;
+            }
+        }
+
+        mengisiKomponen = true;
+        try {
+            isiTabel(tblNilaiMahasiswa,
+                    new String[]{"NIM", "Nama", "Nilai Angka", "Grade", "Status"},
+                    baris);
+            pilihBarisTabel(tblNilaiMahasiswa, barisTerpilih);
+        } finally {
+            mengisiKomponen = false;
+        }
+
+        NilaiInfo terpilih = n.getTerpilih();
+        if (terpilih == null) {
+            txtNilaiAngka.setText("");
+            lblValGrade.setText("-");
+        } else {
+            txtNilaiAngka.setText(desimal(terpilih.nilaiAngka()));
+            lblValGrade.setText(terpilih.grade() == null ? "-" : terpilih.grade());
+        }
+
+        List<Object[]> skala = new ArrayList<>();
+        for (SkalaNilai s : n.getSkala()) {
+            skala.add(new Object[]{
+                    s.grade(), desimal(s.bobot()), desimal(s.nilaiMin()), desimal(s.nilaiMax())
+            });
+        }
+        isiTabel(tblSkalaNilai,
+                new String[]{"Grade", "Bobot", "Nilai Min", "Nilai Max"},
+                skala);
+
+        tampilkanPesan(lblKosongNilaiAkhir, n);
+        btnSimpanDraft.setEnabled(terpilih != null && !terpilih.terkunci());
+        btnKunciNilai.setEnabled(n.getKelasId() > 0);
+    }
+
+    private void segarkanKeaktifan() {
+        KeaktifanViewModel k = vm.getKeaktifan();
+
+        mengisiKomponen = true;
+        try {
+            isiCombo(cmbMahasiswa, k.getOpsiMahasiswa(), k.getMahasiswaId(), null);
+            isiCombo(cmbPeriode2, k.getOpsiPeriode(), k.getPeriodeId(), null);
+        } finally {
+            mengisiKomponen = false;
+        }
+
+        List<Object[]> baris = new ArrayList<>();
+        idKeaktifanTabel.clear();
+        for (KeaktifanInfo r : k.getDaftar()) {
+            baris.add(new Object[]{
+                    r.nim(), r.nama(), r.periodeLabel(), r.namaKegiatan(), r.tingkat(), r.poin()
+            });
+            idKeaktifanTabel.add(r.id());
+        }
+
+        mengisiKomponen = true;
+        try {
+            isiTabel(tblDaftarKeaktifan,
+                    new String[]{"NIM", "Nama", "Periode", "Kegiatan", "Tingkat", "Poin"},
+                    baris);
+            pilihBarisTabel(tblDaftarKeaktifan,
+                    k.getTerpilih() == null ? -1 : idKeaktifanTabel.indexOf(k.getTerpilih().id()));
+        } finally {
+            mengisiKomponen = false;
+        }
+
+        KeaktifanInfo terpilih = k.getTerpilih();
+        if (terpilih == null) {
+            txtNamaKegiatan.setText("");
+            cmbTingkat.setSelectedIndex(0);
+            txtPoin.setText("");
+        } else {
+            txtNamaKegiatan.setText(terpilih.namaKegiatan());
+            cmbTingkat.setSelectedItem(terpilih.tingkat());
+            txtPoin.setText(String.valueOf(terpilih.poin()));
+        }
+
+        tampilkanPesan(lblPengisiInputKeaktifan, k);
+        btnHapus2.setEnabled(terpilih != null);
+    }
+
+    private void segarkanProfil() {
+        ProfilViewModel p = vm.getProfil();
+        ProfilDosen profil = p.getProfil();
+        if (profil != null) {
+            lblValNidn2.setText(profil.nidn());
+            lblValNama2.setText(profil.nama());
+            lblValProdi2.setText(profil.prodi());
+            txtEmail.setText(profil.email());
+            txtNoHp.setText(profil.noHp());
+            lblUser.setText(profil.nama());
+            isiProfilDashboard(profil);
+        }
+        tampilkanPesan(lblPengisiProfil2, p);
+        tampilkanPesan(lblPengisiProfil, p);
+        tampilkanPesan(lblPengisiGantiPassword, p);
+    }
+
+    private void isiProfilDashboard(ProfilDosen profil) {
+        if (profil == null) return;
+        lblValNidn.setText(profil.nidn());
+        lblValNama.setText(profil.nama());
+        lblValProdi.setText(profil.prodi());
+        lblValJabatan.setText(profil.jabatan());
+        lblValEmail.setText(profil.email());
+        lblValNoHp.setText(profil.noHp());
+    }
+
+    private void perbaruiPreviewGrade() {
+        if (vm == null) return;
+        lblValGrade.setText(vm.getNilaiAkhir().hitungGrade(txtNilaiAngka.getText()));
+    }
+
+    private void bukaFileTugas() {
+        String path = vm.getTugas().getFilePathTerpilih();
+        if (path == null) {
+            JOptionPane.showMessageDialog(this, "Pengumpulan ini tidak memiliki file.",
+                    "Buka File", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        File file = new File(path);
+        if (!file.exists()) {
+            JOptionPane.showMessageDialog(this, "File tidak ditemukan:\n" + path,
+                    "Buka File", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        try {
+            if (java.awt.Desktop.isDesktopSupported()) {
+                java.awt.Desktop.getDesktop().open(file);
+            } else {
+                JOptionPane.showMessageDialog(this, "Desktop tidak mendukung pembukaan file.",
+                        "Buka File", JOptionPane.WARNING_MESSAGE);
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Gagal membuka file:\n" + e.getMessage(),
+                    "Buka File", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private boolean konfirmasi(String pesan) {
+        return JOptionPane.showConfirmDialog(this, pesan, "Konfirmasi",
+                JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE) == JOptionPane.YES_OPTION;
+    }
+
+    private static void isiTabel(JTable tabel, String[] kolom, List<Object[]> baris) {
+        DefaultTableModel model = new DefaultTableModel(
+                baris.toArray(new Object[0][]), kolom) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        tabel.setModel(model);
+    }
+
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private static void isiCombo(JComboBox<?> combo, List<Item> items, int idTerpilih, String labelKosong) {
+        DefaultComboBoxModel model = new DefaultComboBoxModel();
+        if (labelKosong != null) {
+            model.addElement(new Item(0, labelKosong));
+        }
+        for (Item item : items) {
+            model.addElement(item);
+        }
+        ((JComboBox) combo).setModel(model);
+        pilihCombo(combo, idTerpilih);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private static void pilihCombo(JComboBox<?> combo, int id) {
+        JComboBox raw = combo;
+        for (int i = 0; i < raw.getItemCount(); i++) {
+            Object item = raw.getItemAt(i);
+            if (item instanceof Item data && data.id() == id) {
+                raw.setSelectedIndex(i);
+                return;
+            }
+        }
+    }
+
+    private static Integer idCombo(JComboBox<?> combo) {
+        Object item = combo.getSelectedItem();
+        return item instanceof Item data ? data.id() : null;
+    }
+
+    private static void pilihBarisTabel(JTable tabel, int baris) {
+        if (baris >= 0 && baris < tabel.getRowCount()) {
+            tabel.setRowSelectionInterval(baris, baris);
+            tabel.scrollRectToVisible(tabel.getCellRect(baris, 0, true));
+        } else {
+            tabel.clearSelection();
+        }
+    }
+
+    /** Menambahkan aksi "data baru" (tombol Insert / klik kanan) pada tabel master. */
+    private static void pasangAksiBaru(JTable tabel, String label, Runnable aksi) {
+        javax.swing.JPopupMenu menu = new javax.swing.JPopupMenu();
+        javax.swing.JMenuItem item = new javax.swing.JMenuItem(label);
+        item.addActionListener(e -> aksi.run());
+        menu.add(item);
+        tabel.setComponentPopupMenu(menu);
+
+        javax.swing.KeyStroke insert = javax.swing.KeyStroke.getKeyStroke(
+                java.awt.event.KeyEvent.VK_INSERT, 0);
+        tabel.getInputMap(javax.swing.JComponent.WHEN_FOCUSED).put(insert, "baru");
+        tabel.getActionMap().put("baru", new javax.swing.AbstractAction() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                aksi.run();
+            }
+        });
+    }
+
+    private static void tampilkanPesan(JLabel label, BaseViewModel viewModel) {
+        if (label == null) return;
+        String pesan = viewModel.getPesan();
+        label.setText(pesan == null || pesan.isBlank() ? " " : pesan);
+        label.setForeground(viewModel.isError()
+                ? new Color(155, 28, 28)
+                : new Color(15, 81, 50));
+    }
+
+    private static int keInt(String teks) {
+        try {
+            return Integer.parseInt(teks == null ? "" : teks.trim());
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    private static String formatTanggal(LocalDate tanggal) {
+        return tanggal == null ? "" : tanggal.toString();
+    }
+
+    private static String formatWaktu(LocalDateTime waktu) {
+        if (waktu == null) return "";
+        String teks = waktu.toString().replace('T', ' ');
+        return teks.length() >= 16 ? teks.substring(0, 16) : teks;
+    }
+
+    private static String desimal(BigDecimal nilai) {
+        return nilai == null ? "" : nilai.stripTrailingZeros().toPlainString();
+    }
+
+
     public static void main(String args[]) {
         Tema.pasang();
-        java.awt.EventQueue.invokeLater(() -> new DosenFrame().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new LoginForm().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
