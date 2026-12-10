@@ -227,7 +227,11 @@ private final viewmodel.MataKuliahViewModel mkVM = new viewmodel.MataKuliahViewM
 private Integer mkIdTerpilih = null;
 private java.util.List<model.MataKuliah> listMk = new java.util.ArrayList<>();
 private java.util.List<model.Prodi> listProdiMk = new java.util.ArrayList<>();
+<<<<<<< HEAD
+private final viewmodel.DosenViewModel dosenVM = new viewmodel.DosenViewModel();
+=======
 private final viewmodel.DosenAdminViewModel dosenVM = new viewmodel.DosenAdminViewModel();
+>>>>>>> origin/dosen
 private model.Dosen dosenTerpilih = null;
 private java.util.List<model.Dosen> listDosen = new java.util.ArrayList<>();
 private java.util.List<model.Prodi> listProdiDosen = new java.util.ArrayList<>();
