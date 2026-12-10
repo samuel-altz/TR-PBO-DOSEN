@@ -313,12 +313,17 @@ public class DosenFrame extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 20);
         pnlHeader.add(lblUser, gridBagConstraints);
 
-        btnLogout.setText("Logout");
-        btnLogout.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnLogout.setBackground(new java.awt.Color(248, 215, 218));
+        btnLogout.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnLogout.setForeground(new java.awt.Color(155, 28, 28));
+        btnLogout.setText("Logout");
         btnLogout.setFocusPainted(false);
         btnLogout.setPreferredSize(new java.awt.Dimension(110, 36));
+        btnLogout.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLogoutActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
@@ -791,6 +796,11 @@ public class DosenFrame extends javax.swing.JFrame {
         cmbPeriode.setBackground(new java.awt.Color(255, 255, 255));
         cmbPeriode.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "-- pilih --" }));
         cmbPeriode.setPreferredSize(new java.awt.Dimension(80, 34));
+        cmbPeriode.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbPeriodeActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -816,6 +826,11 @@ public class DosenFrame extends javax.swing.JFrame {
         cmbStatusPerwalian.setBackground(new java.awt.Color(255, 255, 255));
         cmbStatusPerwalian.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Semua", "menunggu", "disetujui", "ditolak" }));
         cmbStatusPerwalian.setPreferredSize(new java.awt.Dimension(80, 34));
+        cmbStatusPerwalian.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbStatusPerwalianActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
@@ -866,10 +881,10 @@ public class DosenFrame extends javax.swing.JFrame {
                 "NIM", "Nama", "Angkatan", "Total SKS", "Batas SKS", "Status Perwalian", "Status Semester"
             }
         ));
-        tblDaftarKstMahasiswaWali.setRowHeight(30);
-        tblDaftarKstMahasiswaWali.setGridColor(new java.awt.Color(220, 229, 242));
-        tblDaftarKstMahasiswaWali.setSelectionBackground(new java.awt.Color(122, 150, 199));
         tblDaftarKstMahasiswaWali.setFillsViewportHeight(true);
+        tblDaftarKstMahasiswaWali.setGridColor(new java.awt.Color(220, 229, 242));
+        tblDaftarKstMahasiswaWali.setRowHeight(30);
+        tblDaftarKstMahasiswaWali.setSelectionBackground(new java.awt.Color(122, 150, 199));
         spDaftarKstMahasiswaWali.setViewportView(tblDaftarKstMahasiswaWali);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -937,10 +952,10 @@ public class DosenFrame extends javax.swing.JFrame {
         spCatatanWali.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(122, 150, 199)));
         spCatatanWali.setPreferredSize(new java.awt.Dimension(100, 70));
 
-        txaCatatanWali.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txaCatatanWali.setColumns(20);
-        txaCatatanWali.setRows(3);
+        txaCatatanWali.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txaCatatanWali.setLineWrap(true);
+        txaCatatanWali.setRows(3);
         txaCatatanWali.setWrapStyleWord(true);
         spCatatanWali.setViewportView(txaCatatanWali);
 
@@ -956,20 +971,30 @@ public class DosenFrame extends javax.swing.JFrame {
         pnlAksiPerwalian.setOpaque(false);
         pnlAksiPerwalian.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
-        btnSetujui.setText("Setujui");
-        btnSetujui.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnSetujui.setBackground(new java.awt.Color(209, 231, 221));
+        btnSetujui.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnSetujui.setForeground(new java.awt.Color(15, 81, 50));
+        btnSetujui.setText("Setujui");
         btnSetujui.setFocusPainted(false);
         btnSetujui.setPreferredSize(new java.awt.Dimension(110, 36));
+        btnSetujui.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSetujuiActionPerformed(evt);
+            }
+        });
         pnlAksiPerwalian.add(btnSetujui);
 
-        btnTolak.setText("Tolak");
-        btnTolak.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnTolak.setBackground(new java.awt.Color(248, 215, 218));
+        btnTolak.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnTolak.setForeground(new java.awt.Color(155, 28, 28));
+        btnTolak.setText("Tolak");
         btnTolak.setFocusPainted(false);
         btnTolak.setPreferredSize(new java.awt.Dimension(110, 36));
+        btnTolak.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnTolakActionPerformed(evt);
+            }
+        });
         pnlAksiPerwalian.add(btnTolak);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -1022,6 +1047,11 @@ public class DosenFrame extends javax.swing.JFrame {
         cmbKelas.setBackground(new java.awt.Color(255, 255, 255));
         cmbKelas.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "-- pilih --" }));
         cmbKelas.setPreferredSize(new java.awt.Dimension(80, 34));
+        cmbKelas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbKelasActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -1082,6 +1112,11 @@ public class DosenFrame extends javax.swing.JFrame {
 
         txtPertemuanKe.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtPertemuanKe.setPreferredSize(new java.awt.Dimension(80, 34));
+        txtPertemuanKe.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtPertemuanKeActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -1105,6 +1140,11 @@ public class DosenFrame extends javax.swing.JFrame {
 
         txtTanggalYyyyMmDd.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtTanggalYyyyMmDd.setPreferredSize(new java.awt.Dimension(80, 34));
+        txtTanggalYyyyMmDd.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtTanggalYyyyMmDdActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
@@ -1130,6 +1170,11 @@ public class DosenFrame extends javax.swing.JFrame {
         cmbStatusAbsen.setBackground(new java.awt.Color(255, 255, 255));
         cmbStatusAbsen.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "belum_dibuka", "dibuka", "ditutup" }));
         cmbStatusAbsen.setPreferredSize(new java.awt.Dimension(80, 34));
+        cmbStatusAbsen.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbStatusAbsenActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 1;
@@ -1153,6 +1198,11 @@ public class DosenFrame extends javax.swing.JFrame {
 
         txtWaktuBuka.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtWaktuBuka.setPreferredSize(new java.awt.Dimension(80, 34));
+        txtWaktuBuka.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtWaktuBukaActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
@@ -1176,6 +1226,11 @@ public class DosenFrame extends javax.swing.JFrame {
 
         txtWaktuTutup.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtWaktuTutup.setPreferredSize(new java.awt.Dimension(80, 34));
+        txtWaktuTutup.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtWaktuTutupActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 3;
@@ -1209,10 +1264,10 @@ public class DosenFrame extends javax.swing.JFrame {
         spMateri.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(122, 150, 199)));
         spMateri.setPreferredSize(new java.awt.Dimension(100, 60));
 
-        txaMateri.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txaMateri.setColumns(20);
-        txaMateri.setRows(3);
+        txaMateri.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txaMateri.setLineWrap(true);
+        txaMateri.setRows(3);
         txaMateri.setWrapStyleWord(true);
         spMateri.setViewportView(txaMateri);
 
@@ -1255,28 +1310,43 @@ public class DosenFrame extends javax.swing.JFrame {
         pnlAksiPertemuanAbsen.setOpaque(false);
         pnlAksiPertemuanAbsen.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
-        btnSimpanPertemuan.setText("Simpan Pertemuan");
-        btnSimpanPertemuan.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnSimpanPertemuan.setBackground(new java.awt.Color(30, 58, 110));
+        btnSimpanPertemuan.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnSimpanPertemuan.setForeground(new java.awt.Color(255, 255, 255));
+        btnSimpanPertemuan.setText("Simpan Pertemuan");
         btnSimpanPertemuan.setFocusPainted(false);
         btnSimpanPertemuan.setPreferredSize(new java.awt.Dimension(180, 36));
+        btnSimpanPertemuan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSimpanPertemuanActionPerformed(evt);
+            }
+        });
         pnlAksiPertemuanAbsen.add(btnSimpanPertemuan);
 
-        btnBukaAbsen.setText("Buka Absen");
-        btnBukaAbsen.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnBukaAbsen.setBackground(new java.awt.Color(209, 231, 221));
+        btnBukaAbsen.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnBukaAbsen.setForeground(new java.awt.Color(15, 81, 50));
+        btnBukaAbsen.setText("Buka Absen");
         btnBukaAbsen.setFocusPainted(false);
         btnBukaAbsen.setPreferredSize(new java.awt.Dimension(126, 36));
+        btnBukaAbsen.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBukaAbsenActionPerformed(evt);
+            }
+        });
         pnlAksiPertemuanAbsen.add(btnBukaAbsen);
 
-        btnTutupAbsen.setText("Tutup Absen");
-        btnTutupAbsen.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnTutupAbsen.setBackground(new java.awt.Color(248, 215, 218));
+        btnTutupAbsen.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnTutupAbsen.setForeground(new java.awt.Color(155, 28, 28));
+        btnTutupAbsen.setText("Tutup Absen");
         btnTutupAbsen.setFocusPainted(false);
         btnTutupAbsen.setPreferredSize(new java.awt.Dimension(135, 36));
+        btnTutupAbsen.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnTutupAbsenActionPerformed(evt);
+            }
+        });
         pnlAksiPertemuanAbsen.add(btnTutupAbsen);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -1369,6 +1439,11 @@ public class DosenFrame extends javax.swing.JFrame {
         cmbKelas2.setBackground(new java.awt.Color(255, 255, 255));
         cmbKelas2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "-- pilih --" }));
         cmbKelas2.setPreferredSize(new java.awt.Dimension(80, 34));
+        cmbKelas2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbKelas2ActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -1394,6 +1469,11 @@ public class DosenFrame extends javax.swing.JFrame {
         cmbPertemuan.setBackground(new java.awt.Color(255, 255, 255));
         cmbPertemuan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "-- pilih --" }));
         cmbPertemuan.setPreferredSize(new java.awt.Dimension(80, 34));
+        cmbPertemuan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbPertemuanActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
@@ -1630,6 +1710,11 @@ public class DosenFrame extends javax.swing.JFrame {
         cmbUbahStatus.setBackground(new java.awt.Color(255, 255, 255));
         cmbUbahStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "hadir", "izin", "sakit", "alpa" }));
         cmbUbahStatus.setPreferredSize(new java.awt.Dimension(80, 34));
+        cmbUbahStatus.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbUbahStatusActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -1653,6 +1738,11 @@ public class DosenFrame extends javax.swing.JFrame {
 
         txtKeterangan.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtKeterangan.setPreferredSize(new java.awt.Dimension(80, 34));
+        txtKeterangan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtKeteranganActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
@@ -1682,12 +1772,17 @@ public class DosenFrame extends javax.swing.JFrame {
         pnlAksiPresensi.setOpaque(false);
         pnlAksiPresensi.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
-        btnSimpanPresensi.setText("Simpan Presensi");
-        btnSimpanPresensi.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnSimpanPresensi.setBackground(new java.awt.Color(30, 58, 110));
+        btnSimpanPresensi.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnSimpanPresensi.setForeground(new java.awt.Color(255, 255, 255));
+        btnSimpanPresensi.setText("Simpan Presensi");
         btnSimpanPresensi.setFocusPainted(false);
         btnSimpanPresensi.setPreferredSize(new java.awt.Dimension(171, 36));
+        btnSimpanPresensi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSimpanPresensiActionPerformed(evt);
+            }
+        });
         pnlAksiPresensi.add(btnSimpanPresensi);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -1740,6 +1835,11 @@ public class DosenFrame extends javax.swing.JFrame {
         cmbKelas3.setBackground(new java.awt.Color(255, 255, 255));
         cmbKelas3.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "-- pilih --" }));
         cmbKelas3.setPreferredSize(new java.awt.Dimension(80, 34));
+        cmbKelas3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbKelas3ActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -1800,6 +1900,11 @@ public class DosenFrame extends javax.swing.JFrame {
 
         txtJudul.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtJudul.setPreferredSize(new java.awt.Dimension(80, 34));
+        txtJudul.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtJudulActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -1823,6 +1928,11 @@ public class DosenFrame extends javax.swing.JFrame {
 
         txtDeadlineYyyyMmDdHhMm.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtDeadlineYyyyMmDdHhMm.setPreferredSize(new java.awt.Dimension(80, 34));
+        txtDeadlineYyyyMmDdHhMm.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtDeadlineYyyyMmDdHhMmActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
@@ -1846,6 +1956,11 @@ public class DosenFrame extends javax.swing.JFrame {
 
         txtBobot.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtBobot.setPreferredSize(new java.awt.Dimension(80, 34));
+        txtBobot.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtBobotActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 1;
@@ -1871,6 +1986,11 @@ public class DosenFrame extends javax.swing.JFrame {
         cmbTipePengumpulan.setBackground(new java.awt.Color(255, 255, 255));
         cmbTipePengumpulan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "file", "teks" }));
         cmbTipePengumpulan.setPreferredSize(new java.awt.Dimension(80, 34));
+        cmbTipePengumpulan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbTipePengumpulanActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
@@ -1894,6 +2014,11 @@ public class DosenFrame extends javax.swing.JFrame {
 
         txtFormatFile.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtFormatFile.setPreferredSize(new java.awt.Dimension(80, 34));
+        txtFormatFile.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtFormatFileActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 3;
@@ -1917,6 +2042,11 @@ public class DosenFrame extends javax.swing.JFrame {
 
         txtMaxSizeMb.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtMaxSizeMb.setPreferredSize(new java.awt.Dimension(80, 34));
+        txtMaxSizeMb.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtMaxSizeMbActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 3;
@@ -1950,10 +2080,10 @@ public class DosenFrame extends javax.swing.JFrame {
         spDeskripsi.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(122, 150, 199)));
         spDeskripsi.setPreferredSize(new java.awt.Dimension(100, 60));
 
-        txaDeskripsi.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txaDeskripsi.setColumns(20);
-        txaDeskripsi.setRows(3);
+        txaDeskripsi.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txaDeskripsi.setLineWrap(true);
+        txaDeskripsi.setRows(3);
         txaDeskripsi.setWrapStyleWord(true);
         spDeskripsi.setViewportView(txaDeskripsi);
 
@@ -1996,20 +2126,30 @@ public class DosenFrame extends javax.swing.JFrame {
         pnlAksiTugas.setOpaque(false);
         pnlAksiTugas.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
-        btnSimpanTugas.setText("Simpan Tugas");
-        btnSimpanTugas.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnSimpanTugas.setBackground(new java.awt.Color(30, 58, 110));
+        btnSimpanTugas.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnSimpanTugas.setForeground(new java.awt.Color(255, 255, 255));
+        btnSimpanTugas.setText("Simpan Tugas");
         btnSimpanTugas.setFocusPainted(false);
         btnSimpanTugas.setPreferredSize(new java.awt.Dimension(144, 36));
+        btnSimpanTugas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSimpanTugasActionPerformed(evt);
+            }
+        });
         pnlAksiTugas.add(btnSimpanTugas);
 
-        btnHapus.setText("Hapus");
-        btnHapus.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnHapus.setBackground(new java.awt.Color(248, 215, 218));
+        btnHapus.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnHapus.setForeground(new java.awt.Color(155, 28, 28));
+        btnHapus.setText("Hapus");
         btnHapus.setFocusPainted(false);
         btnHapus.setPreferredSize(new java.awt.Dimension(110, 36));
+        btnHapus.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnHapusActionPerformed(evt);
+            }
+        });
         pnlAksiTugas.add(btnHapus);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -2118,6 +2258,11 @@ public class DosenFrame extends javax.swing.JFrame {
 
         txtNilai.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtNilai.setPreferredSize(new java.awt.Dimension(80, 34));
+        txtNilai.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtNilaiActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -2141,6 +2286,11 @@ public class DosenFrame extends javax.swing.JFrame {
 
         txtKomentar.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtKomentar.setPreferredSize(new java.awt.Dimension(80, 34));
+        txtKomentar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtKomentarActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
@@ -2162,20 +2312,30 @@ public class DosenFrame extends javax.swing.JFrame {
         pnlAksiTugas2.setOpaque(false);
         pnlAksiTugas2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
-        btnSimpanNilaiTugas.setText("Simpan Nilai Tugas");
-        btnSimpanNilaiTugas.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnSimpanNilaiTugas.setBackground(new java.awt.Color(30, 58, 110));
+        btnSimpanNilaiTugas.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnSimpanNilaiTugas.setForeground(new java.awt.Color(255, 255, 255));
+        btnSimpanNilaiTugas.setText("Simpan Nilai Tugas");
         btnSimpanNilaiTugas.setFocusPainted(false);
         btnSimpanNilaiTugas.setPreferredSize(new java.awt.Dimension(198, 36));
+        btnSimpanNilaiTugas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSimpanNilaiTugasActionPerformed(evt);
+            }
+        });
         pnlAksiTugas2.add(btnSimpanNilaiTugas);
 
-        btnBukaFile.setText("Buka File");
-        btnBukaFile.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnBukaFile.setBackground(new java.awt.Color(220, 229, 242));
+        btnBukaFile.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnBukaFile.setForeground(new java.awt.Color(15, 32, 65));
+        btnBukaFile.setText("Buka File");
         btnBukaFile.setFocusPainted(false);
         btnBukaFile.setPreferredSize(new java.awt.Dimension(117, 36));
+        btnBukaFile.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBukaFileActionPerformed(evt);
+            }
+        });
         pnlAksiTugas2.add(btnBukaFile);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -2228,6 +2388,11 @@ public class DosenFrame extends javax.swing.JFrame {
         cmbKelas4.setBackground(new java.awt.Color(255, 255, 255));
         cmbKelas4.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "-- pilih --" }));
         cmbKelas4.setPreferredSize(new java.awt.Dimension(80, 34));
+        cmbKelas4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbKelas4ActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -2320,6 +2485,11 @@ public class DosenFrame extends javax.swing.JFrame {
 
         txtNilaiAngka.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtNilaiAngka.setPreferredSize(new java.awt.Dimension(80, 34));
+        txtNilaiAngka.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtNilaiAngkaActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -2374,20 +2544,30 @@ public class DosenFrame extends javax.swing.JFrame {
         pnlAksiNilaiAkhir.setOpaque(false);
         pnlAksiNilaiAkhir.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
-        btnSimpanDraft.setText("Simpan Draft");
-        btnSimpanDraft.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnSimpanDraft.setBackground(new java.awt.Color(30, 58, 110));
+        btnSimpanDraft.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnSimpanDraft.setForeground(new java.awt.Color(255, 255, 255));
+        btnSimpanDraft.setText("Simpan Draft");
         btnSimpanDraft.setFocusPainted(false);
         btnSimpanDraft.setPreferredSize(new java.awt.Dimension(144, 36));
+        btnSimpanDraft.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSimpanDraftActionPerformed(evt);
+            }
+        });
         pnlAksiNilaiAkhir.add(btnSimpanDraft);
 
-        btnKunciNilai.setText("Kunci Nilai");
-        btnKunciNilai.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnKunciNilai.setBackground(new java.awt.Color(248, 215, 218));
+        btnKunciNilai.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnKunciNilai.setForeground(new java.awt.Color(155, 28, 28));
+        btnKunciNilai.setText("Kunci Nilai");
         btnKunciNilai.setFocusPainted(false);
         btnKunciNilai.setPreferredSize(new java.awt.Dimension(135, 36));
+        btnKunciNilai.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnKunciNilaiActionPerformed(evt);
+            }
+        });
         pnlAksiNilaiAkhir.add(btnKunciNilai);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -2488,6 +2668,11 @@ public class DosenFrame extends javax.swing.JFrame {
         cmbMahasiswa.setBackground(new java.awt.Color(255, 255, 255));
         cmbMahasiswa.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "-- pilih --" }));
         cmbMahasiswa.setPreferredSize(new java.awt.Dimension(80, 34));
+        cmbMahasiswa.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbMahasiswaActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -2513,6 +2698,11 @@ public class DosenFrame extends javax.swing.JFrame {
         cmbPeriode2.setBackground(new java.awt.Color(255, 255, 255));
         cmbPeriode2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "-- pilih --" }));
         cmbPeriode2.setPreferredSize(new java.awt.Dimension(80, 34));
+        cmbPeriode2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbPeriode2ActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
@@ -2536,6 +2726,11 @@ public class DosenFrame extends javax.swing.JFrame {
 
         txtNamaKegiatan.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtNamaKegiatan.setPreferredSize(new java.awt.Dimension(80, 34));
+        txtNamaKegiatan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtNamaKegiatanActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 1;
@@ -2561,6 +2756,11 @@ public class DosenFrame extends javax.swing.JFrame {
         cmbTingkat.setBackground(new java.awt.Color(255, 255, 255));
         cmbTingkat.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Prodi", "Fakultas", "Universitas", "Nasional", "Internasional" }));
         cmbTingkat.setPreferredSize(new java.awt.Dimension(80, 34));
+        cmbTingkat.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbTingkatActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
@@ -2584,6 +2784,11 @@ public class DosenFrame extends javax.swing.JFrame {
 
         txtPoin.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtPoin.setPreferredSize(new java.awt.Dimension(80, 34));
+        txtPoin.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtPoinActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 3;
@@ -2632,20 +2837,30 @@ public class DosenFrame extends javax.swing.JFrame {
         pnlAksiKeaktifan.setOpaque(false);
         pnlAksiKeaktifan.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
-        btnSimpan.setText("Simpan");
-        btnSimpan.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnSimpan.setBackground(new java.awt.Color(30, 58, 110));
+        btnSimpan.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnSimpan.setForeground(new java.awt.Color(255, 255, 255));
+        btnSimpan.setText("Simpan");
         btnSimpan.setFocusPainted(false);
         btnSimpan.setPreferredSize(new java.awt.Dimension(110, 36));
+        btnSimpan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSimpanActionPerformed(evt);
+            }
+        });
         pnlAksiKeaktifan.add(btnSimpan);
 
-        btnHapus2.setText("Hapus");
-        btnHapus2.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnHapus2.setBackground(new java.awt.Color(248, 215, 218));
+        btnHapus2.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnHapus2.setForeground(new java.awt.Color(155, 28, 28));
+        btnHapus2.setText("Hapus");
         btnHapus2.setFocusPainted(false);
         btnHapus2.setPreferredSize(new java.awt.Dimension(110, 36));
+        btnHapus2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnHapus2ActionPerformed(evt);
+            }
+        });
         pnlAksiKeaktifan.add(btnHapus2);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -2823,6 +3038,11 @@ public class DosenFrame extends javax.swing.JFrame {
 
         txtEmail.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtEmail.setPreferredSize(new java.awt.Dimension(80, 34));
+        txtEmail.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtEmailActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -2846,6 +3066,11 @@ public class DosenFrame extends javax.swing.JFrame {
 
         txtNoHp.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtNoHp.setPreferredSize(new java.awt.Dimension(80, 34));
+        txtNoHp.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtNoHpActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
@@ -2867,12 +3092,17 @@ public class DosenFrame extends javax.swing.JFrame {
         pnlAksiProfil.setOpaque(false);
         pnlAksiProfil.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
-        btnSimpanProfil.setText("Simpan Profil");
-        btnSimpanProfil.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnSimpanProfil.setBackground(new java.awt.Color(30, 58, 110));
+        btnSimpanProfil.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnSimpanProfil.setForeground(new java.awt.Color(255, 255, 255));
+        btnSimpanProfil.setText("Simpan Profil");
         btnSimpanProfil.setFocusPainted(false);
         btnSimpanProfil.setPreferredSize(new java.awt.Dimension(153, 36));
+        btnSimpanProfil.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSimpanProfilActionPerformed(evt);
+            }
+        });
         pnlAksiProfil.add(btnSimpanProfil);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -2921,6 +3151,11 @@ public class DosenFrame extends javax.swing.JFrame {
 
         pwdPasswordLama.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         pwdPasswordLama.setPreferredSize(new java.awt.Dimension(80, 34));
+        pwdPasswordLama.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                pwdPasswordLamaActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -2944,6 +3179,11 @@ public class DosenFrame extends javax.swing.JFrame {
 
         pwdPasswordBaru.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         pwdPasswordBaru.setPreferredSize(new java.awt.Dimension(80, 34));
+        pwdPasswordBaru.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                pwdPasswordBaruActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
@@ -2967,6 +3207,11 @@ public class DosenFrame extends javax.swing.JFrame {
 
         pwdKonfirmasiPassword.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         pwdKonfirmasiPassword.setPreferredSize(new java.awt.Dimension(80, 34));
+        pwdKonfirmasiPassword.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                pwdKonfirmasiPasswordActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 1;
@@ -2988,12 +3233,17 @@ public class DosenFrame extends javax.swing.JFrame {
         pnlAksiGantiPassword.setOpaque(false);
         pnlAksiGantiPassword.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
-        btnGantiPassword.setText("Ganti Password");
-        btnGantiPassword.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnGantiPassword.setBackground(new java.awt.Color(30, 58, 110));
+        btnGantiPassword.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnGantiPassword.setForeground(new java.awt.Color(255, 255, 255));
+        btnGantiPassword.setText("Ganti Password");
         btnGantiPassword.setFocusPainted(false);
         btnGantiPassword.setPreferredSize(new java.awt.Dimension(162, 36));
+        btnGantiPassword.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnGantiPasswordActionPerformed(evt);
+            }
+        });
         pnlAksiGantiPassword.add(btnGantiPassword);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -3051,6 +3301,206 @@ public class DosenFrame extends javax.swing.JFrame {
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnLogoutActionPerformed
+
+    private void cmbPeriodeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbPeriodeActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbPeriodeActionPerformed
+
+    private void cmbStatusPerwalianActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbStatusPerwalianActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbStatusPerwalianActionPerformed
+
+    private void btnSetujuiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSetujuiActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSetujuiActionPerformed
+
+    private void btnTolakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTolakActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnTolakActionPerformed
+
+    private void cmbKelasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbKelasActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbKelasActionPerformed
+
+    private void cmbStatusAbsenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbStatusAbsenActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbStatusAbsenActionPerformed
+
+    private void txtPertemuanKeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPertemuanKeActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtPertemuanKeActionPerformed
+
+    private void txtTanggalYyyyMmDdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtTanggalYyyyMmDdActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtTanggalYyyyMmDdActionPerformed
+
+    private void txtWaktuBukaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtWaktuBukaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtWaktuBukaActionPerformed
+
+    private void txtWaktuTutupActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtWaktuTutupActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtWaktuTutupActionPerformed
+
+    private void btnSimpanPertemuanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanPertemuanActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSimpanPertemuanActionPerformed
+
+    private void btnBukaAbsenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBukaAbsenActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnBukaAbsenActionPerformed
+
+    private void btnTutupAbsenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTutupAbsenActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnTutupAbsenActionPerformed
+
+    private void cmbKelas2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbKelas2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbKelas2ActionPerformed
+
+    private void cmbPertemuanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbPertemuanActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbPertemuanActionPerformed
+
+    private void cmbUbahStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbUbahStatusActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbUbahStatusActionPerformed
+
+    private void txtKeteranganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtKeteranganActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtKeteranganActionPerformed
+
+    private void btnSimpanPresensiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanPresensiActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSimpanPresensiActionPerformed
+
+    private void cmbKelas3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbKelas3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbKelas3ActionPerformed
+
+    private void txtJudulActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtJudulActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtJudulActionPerformed
+
+    private void txtDeadlineYyyyMmDdHhMmActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDeadlineYyyyMmDdHhMmActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtDeadlineYyyyMmDdHhMmActionPerformed
+
+    private void txtBobotActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBobotActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtBobotActionPerformed
+
+    private void cmbTipePengumpulanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbTipePengumpulanActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbTipePengumpulanActionPerformed
+
+    private void txtFormatFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtFormatFileActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtFormatFileActionPerformed
+
+    private void txtMaxSizeMbActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtMaxSizeMbActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtMaxSizeMbActionPerformed
+
+    private void btnSimpanTugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanTugasActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSimpanTugasActionPerformed
+
+    private void btnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHapusActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnHapusActionPerformed
+
+    private void txtNilaiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNilaiActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtNilaiActionPerformed
+
+    private void txtKomentarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtKomentarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtKomentarActionPerformed
+
+    private void btnSimpanNilaiTugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanNilaiTugasActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSimpanNilaiTugasActionPerformed
+
+    private void btnBukaFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBukaFileActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnBukaFileActionPerformed
+
+    private void cmbKelas4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbKelas4ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbKelas4ActionPerformed
+
+    private void txtNilaiAngkaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNilaiAngkaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtNilaiAngkaActionPerformed
+
+    private void btnSimpanDraftActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanDraftActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSimpanDraftActionPerformed
+
+    private void btnKunciNilaiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKunciNilaiActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnKunciNilaiActionPerformed
+
+    private void cmbMahasiswaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbMahasiswaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbMahasiswaActionPerformed
+
+    private void cmbPeriode2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbPeriode2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbPeriode2ActionPerformed
+
+    private void txtNamaKegiatanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNamaKegiatanActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtNamaKegiatanActionPerformed
+
+    private void cmbTingkatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbTingkatActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbTingkatActionPerformed
+
+    private void txtPoinActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPoinActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtPoinActionPerformed
+
+    private void btnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSimpanActionPerformed
+
+    private void btnHapus2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHapus2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnHapus2ActionPerformed
+
+    private void txtEmailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtEmailActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtEmailActionPerformed
+
+    private void txtNoHpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNoHpActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtNoHpActionPerformed
+
+    private void btnSimpanProfilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanProfilActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSimpanProfilActionPerformed
+
+    private void pwdPasswordLamaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pwdPasswordLamaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_pwdPasswordLamaActionPerformed
+
+    private void pwdPasswordBaruActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pwdPasswordBaruActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_pwdPasswordBaruActionPerformed
+
+    private void pwdKonfirmasiPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pwdKonfirmasiPasswordActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_pwdKonfirmasiPasswordActionPerformed
+
+    private void btnGantiPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGantiPasswordActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnGantiPasswordActionPerformed
 
     public static void main(String args[]) {
         Tema.pasang();

@@ -7,10 +7,651 @@ package view;
  */
 public class MahasiswaFrame extends javax.swing.JFrame {
 
+   
     public MahasiswaFrame() {
         initComponents();
+        siapkanPortalMahasiswa();
         Tema.pasangScroll(this);
     }
+
+
+// ===================================== BAGIAN 2 =====================================
+
+private final viewmodel.MahasiswaPortalViewModel portalVM = new viewmodel.MahasiswaPortalViewModel();
+private model.Mahasiswa mhs = null;                 // mahasiswa yang sedang login
+private model.Periode periodeAktif = null;
+private Object[] kstSaya = null;                    // baris KST periode aktif (null = belum ada)
+private boolean sedangMuatCombo = false;
+private java.util.List<model.Periode> listPeriodeCombo = new java.util.ArrayList<>();
+private java.util.List<model.Kelas> listKelasSaya = new java.util.ArrayList<>();
+private java.util.List<viewmodel.MahasiswaPortalViewModel.KelasPilihan> listKelasTersedia = new java.util.ArrayList<>();
+private java.util.List<Object[]> listKstDetail = new java.util.ArrayList<>();
+private java.util.List<Object[]> listPertemuan = new java.util.ArrayList<>();
+private java.util.List<Object[]> listTugas = new java.util.ArrayList<>();
+private Object[] tugasTerpilih = null;
+private java.io.File fileTugas = null;
+
+// ---------- persiapan: dipanggil sekali dari constructor ----------
+
+private void siapkanPortalMahasiswa() {
+    try {
+        mhs = portalVM.cariMahasiswa(util.Session.getCurrentUser());
+        periodeAktif = portalVM.periodeAktif();
+        listPeriodeCombo = portalVM.daftarPeriode();
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Gagal memuat data mahasiswa: " + e.getMessage());
+        e.printStackTrace();
+        return;
+    }
+    lblUser.setText(mhs.getNama() + " (" + mhs.getNim() + ")");
+    txaDeskripsi.setEditable(false);
+    txtFile.setEditable(false);
+
+    // ===== Registrasi Ulang =====
+    btnBayar.addActionListener(ev -> bayarRegistrasiUlang());
+    btnRegistrasiUlang.addActionListener(ev -> prosesRegistrasiUlang());
+
+    // ===== RMK / KST =====
+    txtCariMatakuliah.addKeyListener(new java.awt.event.KeyAdapter() {
+        @Override public void keyReleased(java.awt.event.KeyEvent e) { muatRmkKst(); }
+    });
+
+    // ===== Tugas =====
+    tblDaftarTugas.getSelectionModel().addListSelectionListener(ev -> {
+        if (ev.getValueIsAdjusting()) return;
+        int r = tblDaftarTugas.getSelectedRow();
+        if (r < 0 || r >= listTugas.size()) { bersihDetailTugas(); return; }
+        tampilkanDetailTugas(listTugas.get(r));
+    });
+
+    // ===== muat data tiap tab saat dibuka =====
+    tabMenu.addChangeListener(ev -> {
+        java.awt.Component tab = tabMenu.getSelectedComponent();
+        if (tab == scrDashboard) muatDashboard();
+        else if (tab == scrRegistrasiUlang) muatRegistrasiUlang();
+        else if (tab == scrRmkKst) muatRmkKst();
+        else if (tab == scrJadwalKuliah) { isiComboPeriode(cmbPeriode); muatJadwal(); }
+        else if (tab == scrPresensi) { muatKelasSaya(); isiComboKelas(cmbKelas); muatPresensi(); }
+        else if (tab == scrTugas) { muatKelasSaya(); isiComboKelas(cmbKelas2); muatTugas(); }
+        else if (tab == scrKhsNilai) { isiComboPeriode(cmbPeriode2); muatKhs(); }
+        else if (tab == scrKeuangan) muatKeuangan();
+        else if (tab == scrKeaktifan) muatKeaktifan();
+        else if (tab == scrProfil) muatProfil();
+    });
+
+    muatDashboard();
+}
+
+// ---------- helper umum ----------
+
+private void tampilkanError(String judul, Exception e) {
+    if (e instanceof IllegalArgumentException || e instanceof IllegalStateException) {
+        javax.swing.JOptionPane.showMessageDialog(this, e.getMessage());
+    } else {
+        javax.swing.JOptionPane.showMessageDialog(this, judul + ": " + e.getMessage());
+        e.printStackTrace();
+    }
+}
+
+private javax.swing.table.DefaultTableModel kosongkanTabel(javax.swing.JTable t) {
+    javax.swing.table.DefaultTableModel m = (javax.swing.table.DefaultTableModel) t.getModel();
+    m.setRowCount(0);
+    return m;
+}
+
+private String rupiah(java.math.BigDecimal v) {
+    if (v == null) v = java.math.BigDecimal.ZERO;
+    return "Rp " + String.format(new java.util.Locale("id", "ID"), "%,.0f", v);
+}
+
+private String teksWaktu(java.util.Date d) {
+    return d == null ? "-" : new java.text.SimpleDateFormat("dd-MM-yyyy HH:mm").format(d);
+}
+
+private String teksTanggal(java.util.Date d) {
+    return d == null ? "-" : new java.text.SimpleDateFormat("dd-MM-yyyy").format(d);
+}
+
+private String nilaiAtauStrip(String s) {
+    return (s == null || s.isBlank()) ? "-" : s;
+}
+
+private String labelStatusSemester(String s) {
+    if (s == null) return "-";
+    switch (s) {
+        case "belum_reg_ulang": return "Belum registrasi ulang";
+        case "sudah_reg_ulang": return "Sudah registrasi ulang";
+        case "perwalian_disetujui": return "Perwalian disetujui";
+        case "rmk_selesai": return "RMK selesai";
+        default: return s;
+    }
+}
+
+private String labelStatusPerwalian(Object[] kst) {
+    if (kst == null) return "-";
+    String statusPerwalian = (String) kst[3];
+    switch (statusPerwalian) {
+        case "menunggu": return "Menunggu persetujuan";
+        case "disetujui": return "Disetujui";
+        case "ditolak": return "Ditolak";
+        default: return statusPerwalian;
+    }
+}
+
+private String labelJenisTagihan(String jenis) {
+    return "reg_ulang".equals(jenis) ? "Registrasi ulang" : "pelunasan".equals(jenis) ? "Pelunasan SKS" : jenis;
+}
+
+private String labelStatusKirim(String s) {
+    if (s == null) return "Belum dikumpulkan";
+    return "terlambat".equals(s) ? "Terlambat" : "Tepat waktu";
+}
+
+private String labelStatusAbsen(String s) {
+    if (s == null) return "-";
+    switch (s) {
+        case "belum_dibuka": return "Belum dibuka";
+        case "dibuka": return "Dibuka";
+        case "ditutup": return "Ditutup";
+        default: return s;
+    }
+}
+
+private String labelStatusHadir(String s) {
+    return s == null ? "-" : s.substring(0, 1).toUpperCase() + s.substring(1);
+}
+
+private String formatCetak(String s) {          // MessageFormat: tanda ' dan { harus di-escape
+    return s.replace("'", "''").replace("{", "'{'");
+}
+
+private void muatPeriodeAktif() throws Exception {
+    periodeAktif = portalVM.periodeAktif();
+}
+
+// ---------- combo ----------
+
+private void isiComboPeriode(javax.swing.JComboBox<String> cmb) {
+    try {
+        listPeriodeCombo = portalVM.daftarPeriode();
+    } catch (Exception e) {
+        tampilkanError("Gagal memuat periode", e);
+        return;
+    }
+    sedangMuatCombo = true;
+    cmb.removeAllItems();
+    cmb.addItem("-- pilih --");
+    int pilih = 0;
+    for (int i = 0; i < listPeriodeCombo.size(); i++) {
+        model.Periode p = listPeriodeCombo.get(i);
+        cmb.addItem(p.getTahunAjaran() + " " + p.getSemester());
+        if (p.isAktif()) pilih = i + 1;
+    }
+    cmb.setSelectedIndex(pilih);
+    sedangMuatCombo = false;
+}
+
+private model.Periode periodeTerpilih(javax.swing.JComboBox<String> cmb) {
+    int i = cmb.getSelectedIndex();
+    return (i > 0 && i - 1 < listPeriodeCombo.size()) ? listPeriodeCombo.get(i - 1) : null;
+}
+
+private void muatKelasSaya() {
+    listKelasSaya = new java.util.ArrayList<>();
+    try {
+        muatPeriodeAktif();
+        if (periodeAktif != null) listKelasSaya = portalVM.kelasSaya(mhs.getId(), periodeAktif.getId());
+    } catch (Exception e) {
+        tampilkanError("Gagal memuat kelas", e);
+    }
+}
+
+private void isiComboKelas(javax.swing.JComboBox<String> cmb) {
+    sedangMuatCombo = true;
+    cmb.removeAllItems();
+    cmb.addItem("-- pilih --");
+    for (model.Kelas k : listKelasSaya) cmb.addItem(k.getLabelMk() + " (" + k.getNamaKelas() + ")");
+    cmb.setSelectedIndex(listKelasSaya.isEmpty() ? 0 : 1);
+    sedangMuatCombo = false;
+}
+
+private model.Kelas kelasTerpilih(javax.swing.JComboBox<String> cmb) {
+    int i = cmb.getSelectedIndex();
+    return (i > 0 && i - 1 < listKelasSaya.size()) ? listKelasSaya.get(i - 1) : null;
+}
+
+// ---------- Dashboard ----------
+
+private void muatDashboard() {
+    try {
+        muatPeriodeAktif();
+        lblValNim.setText(mhs.getNim());
+        lblValNama.setText(mhs.getNama());
+        lblValProdi.setText(mhs.getNamaProdi());
+        lblValAngkatan.setText(String.valueOf(mhs.getAngkatan()));
+        lblValDosenWali.setText(nilaiAtauStrip(mhs.getNamaDosenWali()));
+        lblValBatasAkhirStudi.setText(mhs.getBatasAkhirStudi() == null ? "-" : mhs.getBatasAkhirStudi().toString());
+
+        viewmodel.MahasiswaPortalViewModel.Khs khs = portalVM.hitungKhs(mhs.getId(), null);
+        lblStatIpk.setText(String.format(java.util.Locale.US, "%.2f", khs.ipk));
+        lblStatSksLulus.setText(String.valueOf(khs.sksLulus));
+        lblStatPoinKeaktifan.setText(String.valueOf(portalVM.totalPoinKeaktifan(mhs.getId())));
+
+        javax.swing.table.DefaultTableModel t = kosongkanTabel(tblJadwalHariIni);
+        if (periodeAktif == null) {
+            lblStatStatusSemester.setText("Belum ada periode aktif");
+            return;
+        }
+        Object[] kst = portalVM.kst(mhs.getId(), periodeAktif.getId());
+        lblStatStatusSemester.setText(kst == null ? "Belum registrasi ulang" : labelStatusSemester((String) kst[5]));
+
+        String hari = viewmodel.MahasiswaPortalViewModel.hariIni();
+        for (model.Kelas k : portalVM.kelasSaya(mhs.getId(), periodeAktif.getId())) {
+            if (!k.getHari().equals(hari)) continue;
+            t.addRow(new Object[]{k.getJamMulai() + "-" + k.getJamSelesai(), k.getLabelMk(),
+                k.getNamaKelas(), k.getKodeRuang(), k.getNamaDosen()});
+        }
+    } catch (Exception e) {
+        tampilkanError("Gagal memuat dashboard", e);
+    }
+}
+
+// ---------- Registrasi Ulang ----------
+
+private void muatRegistrasiUlang() {
+    javax.swing.table.DefaultTableModel t = kosongkanTabel(tblTagihanRegistrasiUlang);
+    try {
+        muatPeriodeAktif();
+        if (periodeAktif == null) {
+            lblValPeriodeAktif.setText("-");
+            lblValJadwalRegUlang.setText("-");
+            lblValStatusRegistrasi.setText("-");
+            return;
+        }
+        portalVM.siapkanTagihanRegUlang(mhs, periodeAktif);
+        lblValPeriodeAktif.setText(periodeAktif.getTahunAjaran() + " " + periodeAktif.getSemester());
+        lblValJadwalRegUlang.setText(periodeAktif.getBukaReg() + " s/d " + periodeAktif.getTutupReg());
+        lblValStatusRegistrasi.setText(portalVM.sudahRegistrasiUlang(mhs.getId(), periodeAktif.getId())
+                ? "Sudah registrasi ulang" : "Belum registrasi ulang");
+
+        for (Object[] r : portalVM.tagihan(mhs.getId())) {
+            if ((Integer) r[1] != periodeAktif.getId()) continue;
+            t.addRow(new Object[]{r[2], labelJenisTagihan((String) r[3]), rupiah((java.math.BigDecimal) r[5]),
+                rupiah((java.math.BigDecimal) r[6]), "lunas".equals(r[7]) ? "Lunas" : "Belum lunas"});
+        }
+    } catch (Exception e) {
+        tampilkanError("Gagal memuat registrasi ulang", e);
+    }
+}
+
+private void bayarRegistrasiUlang() {
+    try {
+        int jawab = javax.swing.JOptionPane.showConfirmDialog(this,
+            "Bayar sisa tagihan registrasi ulang sekarang?", "Konfirmasi Pembayaran",
+            javax.swing.JOptionPane.YES_NO_OPTION);
+        if (jawab != javax.swing.JOptionPane.YES_OPTION) return;
+        muatPeriodeAktif();
+        portalVM.bayarRegUlang(mhs, periodeAktif, String.valueOf(cmbMetodeBayar.getSelectedItem()),
+                txtReferensi.getText());
+        txtReferensi.setText("");
+        javax.swing.JOptionPane.showMessageDialog(this, "Pembayaran berhasil dicatat.");
+        muatRegistrasiUlang();
+    } catch (Exception e) {
+        tampilkanError("Gagal membayar", e);
+    }
+}
+
+private void prosesRegistrasiUlang() {
+    try {
+        muatPeriodeAktif();
+        portalVM.registrasiUlang(mhs, periodeAktif);
+        javax.swing.JOptionPane.showMessageDialog(this, "Registrasi ulang berhasil. Silakan lanjut ke RMK / KST.");
+        muatRegistrasiUlang();
+    } catch (Exception e) {
+        tampilkanError("Gagal registrasi ulang", e);
+    }
+}
+
+// ---------- RMK / KST ----------
+
+private void muatRmkKst() {
+    javax.swing.table.DefaultTableModel tersedia = kosongkanTabel(tblKelasTersedia);
+    javax.swing.table.DefaultTableModel diambil = kosongkanTabel(tblKelasDiambilKst);
+    listKelasTersedia = new java.util.ArrayList<>();
+    listKstDetail = new java.util.ArrayList<>();
+    btnAmbilKelas.setEnabled(false);
+    btnHapusKelas.setEnabled(false);
+    
+    try {
+        muatPeriodeAktif();
+        lblStatDosenWali.setText(nilaiAtauStrip(mhs.getNamaDosenWali()));
+        if (periodeAktif == null) {
+            kstSaya = null;
+            lblStatTotalSks.setText("0");
+            lblStatBatasSks.setText("-");
+            lblStatStatusPerwalian.setText("-");
+            return;
+        }
+        kstSaya = portalVM.kst(mhs.getId(), periodeAktif.getId());
+        boolean bisaUbah = viewmodel.MahasiswaPortalViewModel.kstBisaDiubah(kstSaya);
+        btnAmbilKelas.setEnabled(bisaUbah);
+        btnHapusKelas.setEnabled(bisaUbah);
+        if (kstSaya == null) {
+            lblStatTotalSks.setText("0");
+            lblStatBatasSks.setText("21");
+            lblStatStatusPerwalian.setText("Belum registrasi ulang");
+        } else {
+            lblStatTotalSks.setText(String.valueOf(kstSaya[1]));
+            lblStatBatasSks.setText(String.valueOf(kstSaya[2]));
+            lblStatStatusPerwalian.setText(labelStatusPerwalian(kstSaya));
+            listKstDetail = portalVM.kstDetail((Integer) kstSaya[0]);
+        }
+
+        listKelasTersedia = portalVM.kelasTersedia(mhs, periodeAktif, txtCariMatakuliah.getText());
+        for (viewmodel.MahasiswaPortalViewModel.KelasPilihan p : listKelasTersedia) {
+            model.Kelas k = p.kelas;
+            tersedia.addRow(new Object[]{p.mk.getKodeMk(), p.mk.getNama(), p.mk.getSks(), k.getNamaKelas(),
+                k.getHari(), k.getJamMulai() + "-" + k.getJamSelesai(), k.getKodeRuang(), k.getNamaDosen(),
+                k.getJumlahTerisi() + "/" + k.getKapasitas()});
+        }
+        for (Object[] r : listKstDetail) {
+            diambil.addRow(new Object[]{r[1], r[2], r[3], r[4], r[5], teksWaktu((java.util.Date) r[6])});
+        }
+    } catch (Exception e) {
+        tampilkanError("Gagal memuat RMK / KST", e);
+    }
+}
+
+private void ambilKelasTerpilih() {
+    int r = tblKelasTersedia.getSelectedRow();
+    if (r < 0 || r >= listKelasTersedia.size()) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Pilih kelas di tabel Kelas Tersedia dulu.");
+        return;
+    }
+    try {
+        portalVM.ambilKelas(mhs, periodeAktif, listKelasTersedia.get(r));
+        muatRmkKst();
+    } catch (Exception e) {
+        tampilkanError("Gagal mengambil kelas", e);
+        muatRmkKst(); // kapasitas bisa berubah, segarkan tabel
+    }
+}
+
+private void hapusKelasTerpilih() {
+    int r = tblKelasDiambilKst.getSelectedRow();
+    if (r < 0 || r >= listKstDetail.size()) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Pilih kelas di tabel Kelas Diambil dulu.");
+        return;
+    }
+    int jawab = javax.swing.JOptionPane.showConfirmDialog(this,
+        "Hapus kelas \"" + listKstDetail.get(r)[2] + "\" dari KST?", "Konfirmasi",
+        javax.swing.JOptionPane.YES_NO_OPTION);
+    if (jawab != javax.swing.JOptionPane.YES_OPTION) return;
+    try {
+        portalVM.hapusKelas(mhs, periodeAktif, (Integer) listKstDetail.get(r)[0]);
+        muatRmkKst();
+    } catch (Exception e) {
+        tampilkanError("Gagal menghapus kelas", e);
+    }
+}
+
+private void ajukanKst() {
+    int jawab = javax.swing.JOptionPane.showConfirmDialog(this,
+        "Ajukan KST ke dosen wali? Setelah diajukan KST tidak bisa diubah.", "Konfirmasi",
+        javax.swing.JOptionPane.YES_NO_OPTION);
+    if (jawab != javax.swing.JOptionPane.YES_OPTION) return;
+    try {
+        portalVM.ajukanKeDosenWali(mhs, periodeAktif);
+        javax.swing.JOptionPane.showMessageDialog(this, "KST berhasil diajukan ke dosen wali.");
+        muatRmkKst();
+    } catch (Exception e) {
+        tampilkanError("Gagal mengajukan KST", e);
+    }
+}
+
+private void cetakTabel(javax.swing.JTable tabel, String judul) {
+    try {
+        if (tabel.getRowCount() == 0) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Tidak ada data untuk dicetak.");
+            return;
+        }
+        tabel.print(javax.swing.JTable.PrintMode.FIT_WIDTH,
+            new java.text.MessageFormat(formatCetak(judul)), new java.text.MessageFormat("Halaman {0}"));
+    } catch (java.awt.print.PrinterException e) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Gagal mencetak: " + e.getMessage());
+    }
+}
+
+// ---------- Jadwal Kuliah ----------
+
+private void muatJadwal() {
+    javax.swing.table.DefaultTableModel t = kosongkanTabel(tblJadwal);
+    model.Periode p = periodeTerpilih(cmbPeriode);
+    if (p == null) return;
+    try {
+        for (model.Kelas k : portalVM.kelasSaya(mhs.getId(), p.getId())) {
+            t.addRow(new Object[]{k.getHari(), k.getJamMulai() + "-" + k.getJamSelesai(),
+                viewmodel.MahasiswaPortalViewModel.kodeMk(k), viewmodel.MahasiswaPortalViewModel.namaMk(k),
+                k.getNamaKelas(), k.getKodeRuang(), k.getNamaDosen()});
+        }
+    } catch (Exception e) {
+        tampilkanError("Gagal memuat jadwal", e);
+    }
+}
+
+// ---------- Presensi ----------
+
+private void muatPresensi() {
+    javax.swing.table.DefaultTableModel t = kosongkanTabel(tblRiwayatPresensi);
+    listPertemuan = new java.util.ArrayList<>();
+    model.Kelas k = kelasTerpilih(cmbKelas);
+    if (k != null) {
+        try {
+            listPertemuan = portalVM.riwayatPresensi(mhs.getId(), k.getId());
+            for (Object[] r : listPertemuan) {
+                t.addRow(new Object[]{r[1], teksTanggal((java.util.Date) r[2]), nilaiAtauStrip((String) r[3]),
+                    labelStatusAbsen((String) r[4]), labelStatusHadir((String) r[5]),
+                    teksWaktu((java.util.Date) r[6])});
+            }
+        } catch (Exception e) {
+            tampilkanError("Gagal memuat presensi", e);
+        }
+    }
+    int[] n = viewmodel.MahasiswaPortalViewModel.ringkasPresensi(listPertemuan);
+    lblStatHadir.setText(String.valueOf(n[0]));
+    lblStatIzin.setText(String.valueOf(n[1]));
+    lblStatSakit.setText(String.valueOf(n[2]));
+    lblStatAlpa.setText(String.valueOf(n[3]));
+}
+
+private void absenSekarang() {
+    if (kelasTerpilih(cmbKelas) == null) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Pilih kelas dulu.");
+        return;
+    }
+    try {
+        portalVM.absenSekarang(mhs, listPertemuan);
+        javax.swing.JOptionPane.showMessageDialog(this, "Absensi berhasil dicatat (hadir).");
+    } catch (Exception e) {
+        tampilkanError("Gagal absen", e);
+    }
+    muatPresensi();
+}
+
+// ---------- Tugas ----------
+
+private void muatTugas() {
+    javax.swing.table.DefaultTableModel t = kosongkanTabel(tblDaftarTugas);
+    listTugas = new java.util.ArrayList<>();
+    bersihDetailTugas();
+    model.Kelas k = kelasTerpilih(cmbKelas2);
+    if (k == null) return;
+    try {
+        listTugas = portalVM.daftarTugas(mhs.getId(), k.getId());
+        for (Object[] r : listTugas) {
+            t.addRow(new Object[]{r[1], teksWaktu((java.util.Date) r[2]), "file".equals(r[3]) ? "File" : "Teks",
+                nilaiAtauStrip((String) r[4]), labelStatusKirim((String) r[7]),
+                r[8] == null ? "-" : r[8].toString()});
+        }
+    } catch (Exception e) {
+        tampilkanError("Gagal memuat tugas", e);
+    }
+}
+
+private void bersihDetailTugas() {
+    tugasTerpilih = null;
+    fileTugas = null;
+    lblValJudul.setText("-");
+    txaDeskripsi.setText("");
+    lblValDeadline.setText("-");
+    lblValTipePengumpulan.setText("-");
+    lblValNilai.setText("-");
+    lblValKomentarDosen.setText("-");
+    txaJawabanTeks.setText("");
+    txtFile.setText("");
+}
+
+private void tampilkanDetailTugas(Object[] r) {
+    tugasTerpilih = r;
+    fileTugas = null;
+    lblValJudul.setText((String) r[1]);
+    txaDeskripsi.setText(r[6] == null ? "" : (String) r[6]);
+    lblValDeadline.setText(teksWaktu((java.util.Date) r[2]));
+    lblValTipePengumpulan.setText("file".equals(r[3])
+        ? "File" + (r[4] == null ? "" : " (" + r[4] + ", maks " + r[5] + " MB)") : "Teks");
+    lblValNilai.setText(r[8] == null ? "-" : r[8].toString());
+    lblValKomentarDosen.setText(nilaiAtauStrip((String) r[9]));
+    txaJawabanTeks.setText(r[10] == null ? "" : (String) r[10]);
+    txtFile.setText(r[11] == null ? "" : (String) r[11]);
+}
+
+private void pilihFileTugas() {
+    if (tugasTerpilih == null) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Pilih tugas di tabel dulu.");
+        return;
+    }
+    javax.swing.JFileChooser fc = new javax.swing.JFileChooser();
+    if (fc.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
+        fileTugas = fc.getSelectedFile();
+        txtFile.setText(fileTugas.getAbsolutePath());
+    }
+}
+
+private void kirimTugasTerpilih() {
+    try {
+        portalVM.kirimTugas(mhs, tugasTerpilih, fileTugas, txaJawabanTeks.getText());
+        javax.swing.JOptionPane.showMessageDialog(this, "Tugas berhasil dikirim.");
+        muatTugas();
+    } catch (Exception e) {
+        tampilkanError("Gagal mengirim tugas", e);
+    }
+}
+
+// ---------- KHS / Nilai ----------
+
+private void muatKhs() {
+    javax.swing.table.DefaultTableModel t = kosongkanTabel(tblKartuHasilStudi);
+    model.Periode p = periodeTerpilih(cmbPeriode2);
+    try {
+        viewmodel.MahasiswaPortalViewModel.Khs khs = portalVM.hitungKhs(mhs.getId(), p == null ? null : p.getId());
+        for (Object[] r : khs.baris) {
+            t.addRow(new Object[]{r[0], r[1], r[2], r[3] == null ? "-" : r[3], nilaiAtauStrip((String) r[4]),
+                r[5] == null ? "-" : r[5]});
+        }
+        lblStatIpSemester.setText(String.format(java.util.Locale.US, "%.2f", khs.ipSemester));
+        lblStatIpk2.setText(String.format(java.util.Locale.US, "%.2f", khs.ipk));
+        lblStatSksSemester.setText(String.valueOf(khs.sksSemester));
+    } catch (Exception e) {
+        tampilkanError("Gagal memuat KHS", e);
+    }
+}
+
+// ---------- Keuangan ----------
+
+private void muatKeuangan() {
+    javax.swing.table.DefaultTableModel tg = kosongkanTabel(tblTagihan);
+    javax.swing.table.DefaultTableModel rw = kosongkanTabel(tblRiwayatPembayaran);
+    try {
+        java.math.BigDecimal total = java.math.BigDecimal.ZERO, dibayar = java.math.BigDecimal.ZERO;
+        for (Object[] r : portalVM.tagihan(mhs.getId())) {
+            java.math.BigDecimal jumlah = (java.math.BigDecimal) r[5], sudah = (java.math.BigDecimal) r[6];
+            total = total.add(jumlah);
+            dibayar = dibayar.add(sudah);
+            tg.addRow(new Object[]{r[2], labelJenisTagihan((String) r[3]), r[4] == null ? "-" : r[4],
+                rupiah(jumlah), rupiah(sudah), "lunas".equals(r[7]) ? "Lunas" : "Belum lunas",
+                teksWaktu((java.util.Date) r[8])});
+        }
+        lblStatTotalTagihan.setText(rupiah(total));
+        lblStatSudahDibayar.setText(rupiah(dibayar));
+        lblStatSisa.setText(rupiah(total.subtract(dibayar)));
+
+        for (Object[] r : portalVM.riwayatPembayaran(mhs.getId())) {
+            rw.addRow(new Object[]{teksWaktu((java.util.Date) r[0]), rupiah((java.math.BigDecimal) r[1]),
+                r[2], nilaiAtauStrip((String) r[3])});
+        }
+    } catch (Exception e) {
+        tampilkanError("Gagal memuat keuangan", e);
+    }
+}
+
+// ---------- Keaktifan ----------
+
+private void muatKeaktifan() {
+    javax.swing.table.DefaultTableModel t = kosongkanTabel(tblDaftarKeaktifan);
+    try {
+        int total = 0;
+        for (Object[] r : portalVM.keaktifan(mhs.getId())) {
+            t.addRow(new Object[]{r[0], r[1], nilaiAtauStrip((String) r[2]), r[3]});
+            total += (Integer) r[3];
+        }
+        lblStatTotalPoin.setText(String.valueOf(total));
+    } catch (Exception e) {
+        tampilkanError("Gagal memuat keaktifan", e);
+    }
+}
+
+// ---------- Profil ----------
+
+private void muatProfil() {
+    lblValNim2.setText(mhs.getNim());
+    lblValNama2.setText(mhs.getNama());
+    lblValNik.setText(nilaiAtauStrip(mhs.getNik()));
+    lblValTempatLahir.setText(nilaiAtauStrip(mhs.getTempatLahir()));
+    lblValTanggalLahir.setText(mhs.getTglLahir() == null ? "-" : mhs.getTglLahir().toString());
+    lblValAngkatan2.setText(String.valueOf(mhs.getAngkatan()));
+    txtNoHp.setText(mhs.getNoHp() == null ? "" : mhs.getNoHp());
+    txtEmail.setText(mhs.getEmail() == null ? "" : mhs.getEmail());
+    txaAlamat.setText(mhs.getAlamat() == null ? "" : mhs.getAlamat());
+    pwdPasswordLama.setText("");
+    pwdPasswordBaru.setText("");
+    pwdKonfirmasiPassword.setText("");
+}
+
+private void simpanProfil() {
+    try {
+        portalVM.simpanProfil(mhs, txtNoHp.getText(), txtEmail.getText(), txaAlamat.getText());
+        mhs = portalVM.cariMahasiswa(util.Session.getCurrentUser());
+        javax.swing.JOptionPane.showMessageDialog(this, "Profil berhasil disimpan.");
+        muatProfil();
+    } catch (Exception e) {
+        tampilkanError("Gagal menyimpan profil", e);
+    }
+}
+
+private void gantiPassword() {
+    try {
+        model.User baru = portalVM.gantiPassword(util.Session.getCurrentUser(),
+            new String(pwdPasswordLama.getPassword()), new String(pwdPasswordBaru.getPassword()),
+            new String(pwdKonfirmasiPassword.getPassword()));
+        util.Session.setCurrentUser(baru);
+        javax.swing.JOptionPane.showMessageDialog(this, "Password berhasil diganti.");
+        pwdPasswordLama.setText("");
+        pwdPasswordBaru.setText("");
+        pwdKonfirmasiPassword.setText("");
+    } catch (Exception e) {
+        tampilkanError("Gagal mengganti password", e);
+    }
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -120,11 +761,7 @@ public class MahasiswaFrame extends javax.swing.JFrame {
         tblKelasDiambilKst = new javax.swing.JTable();
         pnlAksiRmkKst2 = new javax.swing.JPanel();
         btnHapusKelas = new javax.swing.JButton();
-        btnAjukanKeDosenWali = new javax.swing.JButton();
         btnCetakKst = new javax.swing.JButton();
-        lblCatatanDosenWali = new javax.swing.JLabel();
-        spCatatanDosenWali = new javax.swing.JScrollPane();
-        txaCatatanDosenWali = new javax.swing.JTextArea();
         scrJadwalKuliah = new javax.swing.JScrollPane();
         pnlHalamanjadwalKuliah = new javax.swing.JPanel();
         lblJadwalKuliah = new javax.swing.JLabel();
@@ -335,12 +972,17 @@ public class MahasiswaFrame extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 20);
         pnlHeader.add(lblUser, gridBagConstraints);
 
-        btnLogout.setText("Logout");
-        btnLogout.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnLogout.setBackground(new java.awt.Color(248, 215, 218));
+        btnLogout.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnLogout.setForeground(new java.awt.Color(155, 28, 28));
+        btnLogout.setText("Logout");
         btnLogout.setFocusPainted(false);
         btnLogout.setPreferredSize(new java.awt.Dimension(110, 36));
+        btnLogout.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLogoutActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
@@ -1242,6 +1884,11 @@ public class MahasiswaFrame extends javax.swing.JFrame {
 
         txtCariMatakuliah.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtCariMatakuliah.setPreferredSize(new java.awt.Dimension(80, 34));
+        txtCariMatakuliah.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtCariMatakuliahActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -1320,12 +1967,17 @@ public class MahasiswaFrame extends javax.swing.JFrame {
         pnlAksiRmkKst.setOpaque(false);
         pnlAksiRmkKst.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
-        btnAmbilKelas.setText("Ambil Kelas");
-        btnAmbilKelas.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnAmbilKelas.setBackground(new java.awt.Color(30, 58, 110));
+        btnAmbilKelas.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnAmbilKelas.setForeground(new java.awt.Color(255, 255, 255));
+        btnAmbilKelas.setText("Ambil Kelas");
         btnAmbilKelas.setFocusPainted(false);
         btnAmbilKelas.setPreferredSize(new java.awt.Dimension(135, 36));
+        btnAmbilKelas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAmbilKelasActionPerformed(evt);
+            }
+        });
         pnlAksiRmkKst.add(btnAmbilKelas);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -1380,28 +2032,30 @@ public class MahasiswaFrame extends javax.swing.JFrame {
         pnlAksiRmkKst2.setOpaque(false);
         pnlAksiRmkKst2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
-        btnHapusKelas.setText("Hapus Kelas");
-        btnHapusKelas.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnHapusKelas.setBackground(new java.awt.Color(248, 215, 218));
+        btnHapusKelas.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnHapusKelas.setForeground(new java.awt.Color(155, 28, 28));
+        btnHapusKelas.setText("Hapus Kelas");
         btnHapusKelas.setFocusPainted(false);
         btnHapusKelas.setPreferredSize(new java.awt.Dimension(135, 36));
+        btnHapusKelas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnHapusKelasActionPerformed(evt);
+            }
+        });
         pnlAksiRmkKst2.add(btnHapusKelas);
 
-        btnAjukanKeDosenWali.setText("Ajukan ke Dosen Wali");
-        btnAjukanKeDosenWali.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        btnAjukanKeDosenWali.setBackground(new java.awt.Color(15, 32, 65));
-        btnAjukanKeDosenWali.setForeground(new java.awt.Color(255, 255, 255));
-        btnAjukanKeDosenWali.setFocusPainted(false);
-        btnAjukanKeDosenWali.setPreferredSize(new java.awt.Dimension(216, 36));
-        pnlAksiRmkKst2.add(btnAjukanKeDosenWali);
-
-        btnCetakKst.setText("Cetak KST");
-        btnCetakKst.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnCetakKst.setBackground(new java.awt.Color(220, 229, 242));
+        btnCetakKst.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnCetakKst.setForeground(new java.awt.Color(15, 32, 65));
+        btnCetakKst.setText("Cetak KST");
         btnCetakKst.setFocusPainted(false);
         btnCetakKst.setPreferredSize(new java.awt.Dimension(117, 36));
+        btnCetakKst.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCetakKstActionPerformed(evt);
+            }
+        });
         pnlAksiRmkKst2.add(btnCetakKst);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -1412,37 +2066,6 @@ public class MahasiswaFrame extends javax.swing.JFrame {
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 16, 0);
         pnlHalamanrmkKst.add(pnlAksiRmkKst2, gridBagConstraints);
-
-        lblCatatanDosenWali.setText("Catatan Dosen Wali");
-        lblCatatanDosenWali.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        lblCatatanDosenWali.setForeground(new java.awt.Color(30, 58, 110));
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 9;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(0, 0, 4, 0);
-        pnlHalamanrmkKst.add(lblCatatanDosenWali, gridBagConstraints);
-
-        spCatatanDosenWali.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(122, 150, 199)));
-        spCatatanDosenWali.setPreferredSize(new java.awt.Dimension(100, 60));
-
-        txaCatatanDosenWali.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        txaCatatanDosenWali.setColumns(20);
-        txaCatatanDosenWali.setRows(3);
-        txaCatatanDosenWali.setLineWrap(true);
-        txaCatatanDosenWali.setWrapStyleWord(true);
-        spCatatanDosenWali.setViewportView(txaCatatanDosenWali);
-
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 10;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(0, 0, 14, 0);
-        pnlHalamanrmkKst.add(spCatatanDosenWali, gridBagConstraints);
 
         scrRmkKst.setViewportView(pnlHalamanrmkKst);
 
@@ -1485,6 +2108,11 @@ public class MahasiswaFrame extends javax.swing.JFrame {
         cmbPeriode.setBackground(new java.awt.Color(255, 255, 255));
         cmbPeriode.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "-- pilih --" }));
         cmbPeriode.setPreferredSize(new java.awt.Dimension(80, 34));
+        cmbPeriode.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbPeriodeActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -1601,6 +2229,11 @@ public class MahasiswaFrame extends javax.swing.JFrame {
         cmbKelas.setBackground(new java.awt.Color(255, 255, 255));
         cmbKelas.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "-- pilih --" }));
         cmbKelas.setPreferredSize(new java.awt.Dimension(80, 34));
+        cmbKelas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbKelasActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -1830,12 +2463,17 @@ public class MahasiswaFrame extends javax.swing.JFrame {
         pnlAksiPresensi.setOpaque(false);
         pnlAksiPresensi.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
-        btnAbsenSekarang.setText("Absen Sekarang");
-        btnAbsenSekarang.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnAbsenSekarang.setBackground(new java.awt.Color(209, 231, 221));
+        btnAbsenSekarang.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnAbsenSekarang.setForeground(new java.awt.Color(15, 81, 50));
+        btnAbsenSekarang.setText("Absen Sekarang");
         btnAbsenSekarang.setFocusPainted(false);
         btnAbsenSekarang.setPreferredSize(new java.awt.Dimension(162, 36));
+        btnAbsenSekarang.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAbsenSekarangActionPerformed(evt);
+            }
+        });
         pnlAksiPresensi.add(btnAbsenSekarang);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -1888,6 +2526,11 @@ public class MahasiswaFrame extends javax.swing.JFrame {
         cmbKelas2.setBackground(new java.awt.Color(255, 255, 255));
         cmbKelas2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "-- pilih --" }));
         cmbKelas2.setPreferredSize(new java.awt.Dimension(80, 34));
+        cmbKelas2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbKelas2ActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -2162,12 +2805,17 @@ public class MahasiswaFrame extends javax.swing.JFrame {
         pnlAksiTugas.setOpaque(false);
         pnlAksiTugas.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
-        btnPilihFile.setText("Pilih File");
-        btnPilihFile.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnPilihFile.setBackground(new java.awt.Color(220, 229, 242));
+        btnPilihFile.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnPilihFile.setForeground(new java.awt.Color(15, 32, 65));
+        btnPilihFile.setText("Pilih File");
         btnPilihFile.setFocusPainted(false);
         btnPilihFile.setPreferredSize(new java.awt.Dimension(126, 36));
+        btnPilihFile.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPilihFileActionPerformed(evt);
+            }
+        });
         pnlAksiTugas.add(btnPilihFile);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -2213,12 +2861,17 @@ public class MahasiswaFrame extends javax.swing.JFrame {
         pnlAksiTugas2.setOpaque(false);
         pnlAksiTugas2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
-        btnKirimTugas.setText("Kirim Tugas");
-        btnKirimTugas.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnKirimTugas.setBackground(new java.awt.Color(30, 58, 110));
+        btnKirimTugas.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnKirimTugas.setForeground(new java.awt.Color(255, 255, 255));
+        btnKirimTugas.setText("Kirim Tugas");
         btnKirimTugas.setFocusPainted(false);
         btnKirimTugas.setPreferredSize(new java.awt.Dimension(135, 36));
+        btnKirimTugas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnKirimTugasActionPerformed(evt);
+            }
+        });
         pnlAksiTugas2.add(btnKirimTugas);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -2333,6 +2986,11 @@ public class MahasiswaFrame extends javax.swing.JFrame {
         cmbPeriode2.setBackground(new java.awt.Color(255, 255, 255));
         cmbPeriode2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "-- pilih --" }));
         cmbPeriode2.setPreferredSize(new java.awt.Dimension(80, 34));
+        cmbPeriode2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbPeriode2ActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -2527,12 +3185,17 @@ public class MahasiswaFrame extends javax.swing.JFrame {
         pnlAksiKhsNilai.setOpaque(false);
         pnlAksiKhsNilai.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
-        btnCetakKhs.setText("Cetak KHS");
-        btnCetakKhs.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnCetakKhs.setBackground(new java.awt.Color(220, 229, 242));
+        btnCetakKhs.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnCetakKhs.setForeground(new java.awt.Color(15, 32, 65));
+        btnCetakKhs.setText("Cetak KHS");
         btnCetakKhs.setFocusPainted(false);
         btnCetakKhs.setPreferredSize(new java.awt.Dimension(117, 36));
+        btnCetakKhs.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCetakKhsActionPerformed(evt);
+            }
+        });
         pnlAksiKhsNilai.add(btnCetakKhs);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -3071,6 +3734,11 @@ public class MahasiswaFrame extends javax.swing.JFrame {
 
         txtNoHp.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtNoHp.setPreferredSize(new java.awt.Dimension(80, 34));
+        txtNoHp.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtNoHpActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -3094,6 +3762,11 @@ public class MahasiswaFrame extends javax.swing.JFrame {
 
         txtEmail.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtEmail.setPreferredSize(new java.awt.Dimension(80, 34));
+        txtEmail.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtEmailActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
@@ -3127,10 +3800,10 @@ public class MahasiswaFrame extends javax.swing.JFrame {
         spAlamat.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(122, 150, 199)));
         spAlamat.setPreferredSize(new java.awt.Dimension(100, 60));
 
-        txaAlamat.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txaAlamat.setColumns(20);
-        txaAlamat.setRows(3);
+        txaAlamat.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txaAlamat.setLineWrap(true);
+        txaAlamat.setRows(3);
         txaAlamat.setWrapStyleWord(true);
         spAlamat.setViewportView(txaAlamat);
 
@@ -3146,12 +3819,17 @@ public class MahasiswaFrame extends javax.swing.JFrame {
         pnlAksiProfil.setOpaque(false);
         pnlAksiProfil.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
-        btnSimpanProfil.setText("Simpan Profil");
-        btnSimpanProfil.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnSimpanProfil.setBackground(new java.awt.Color(30, 58, 110));
+        btnSimpanProfil.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnSimpanProfil.setForeground(new java.awt.Color(255, 255, 255));
+        btnSimpanProfil.setText("Simpan Profil");
         btnSimpanProfil.setFocusPainted(false);
         btnSimpanProfil.setPreferredSize(new java.awt.Dimension(153, 36));
+        btnSimpanProfil.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSimpanProfilActionPerformed(evt);
+            }
+        });
         pnlAksiProfil.add(btnSimpanProfil);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -3200,6 +3878,11 @@ public class MahasiswaFrame extends javax.swing.JFrame {
 
         pwdPasswordLama.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         pwdPasswordLama.setPreferredSize(new java.awt.Dimension(80, 34));
+        pwdPasswordLama.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                pwdPasswordLamaActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -3223,6 +3906,11 @@ public class MahasiswaFrame extends javax.swing.JFrame {
 
         pwdPasswordBaru.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         pwdPasswordBaru.setPreferredSize(new java.awt.Dimension(80, 34));
+        pwdPasswordBaru.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                pwdPasswordBaruActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
@@ -3246,6 +3934,11 @@ public class MahasiswaFrame extends javax.swing.JFrame {
 
         pwdKonfirmasiPassword.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         pwdKonfirmasiPassword.setPreferredSize(new java.awt.Dimension(80, 34));
+        pwdKonfirmasiPassword.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                pwdKonfirmasiPasswordActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 1;
@@ -3267,12 +3960,17 @@ public class MahasiswaFrame extends javax.swing.JFrame {
         pnlAksiGantiPassword.setOpaque(false);
         pnlAksiGantiPassword.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
-        btnGantiPassword.setText("Ganti Password");
-        btnGantiPassword.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnGantiPassword.setBackground(new java.awt.Color(30, 58, 110));
+        btnGantiPassword.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnGantiPassword.setForeground(new java.awt.Color(255, 255, 255));
+        btnGantiPassword.setText("Ganti Password");
         btnGantiPassword.setFocusPainted(false);
         btnGantiPassword.setPreferredSize(new java.awt.Dimension(162, 36));
+        btnGantiPassword.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnGantiPasswordActionPerformed(evt);
+            }
+        });
         pnlAksiGantiPassword.add(btnGantiPassword);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -3331,6 +4029,122 @@ public class MahasiswaFrame extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
+        // TODO add your handling code here:
+        int jawab = javax.swing.JOptionPane.showConfirmDialog(this,
+            "Apakah Anda yakin ingin logout?", "Konfirmasi Logout",
+            javax.swing.JOptionPane.YES_NO_OPTION);
+        if (jawab == javax.swing.JOptionPane.YES_OPTION) {
+            try {
+                util.Session.clear();
+                LoginForm login = new LoginForm();
+                login.setLocationRelativeTo(null);
+                login.setVisible(true);
+                this.dispose();
+            } catch (Exception e) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Gagal logout: " + e.getMessage());
+            }
+        }
+    }//GEN-LAST:event_btnLogoutActionPerformed
+
+    private void txtCariMatakuliahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCariMatakuliahActionPerformed
+        // TODO add your handling code here:
+        muatRmkKst();
+    }//GEN-LAST:event_txtCariMatakuliahActionPerformed
+
+    private void btnAmbilKelasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAmbilKelasActionPerformed
+        // TODO add your handling code here:
+        ambilKelasTerpilih();
+    }//GEN-LAST:event_btnAmbilKelasActionPerformed
+
+    private void btnHapusKelasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHapusKelasActionPerformed
+        // TODO add your handling code here:
+        hapusKelasTerpilih();
+    }//GEN-LAST:event_btnHapusKelasActionPerformed
+
+    private void btnCetakKstActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCetakKstActionPerformed
+        // TODO add your handling code here:
+        cetakTabel(tblKelasDiambilKst, "KST - " + mhs.getNama() + " (" + mhs.getNim() + ")"
+            + (periodeAktif == null ? "" : " - " + periodeAktif.getTahunAjaran() + " " + periodeAktif.getSemester()));
+    }//GEN-LAST:event_btnCetakKstActionPerformed
+
+    private void cmbPeriodeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbPeriodeActionPerformed
+        // TODO add your handling code here:
+        if (!sedangMuatCombo) muatJadwal();
+    }//GEN-LAST:event_cmbPeriodeActionPerformed
+
+    private void cmbKelasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbKelasActionPerformed
+        // TODO add your handling code here:
+        if (!sedangMuatCombo) muatPresensi();
+    }//GEN-LAST:event_cmbKelasActionPerformed
+
+    private void btnAbsenSekarangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAbsenSekarangActionPerformed
+        // TODO add your handling code here:
+        absenSekarang();
+    }//GEN-LAST:event_btnAbsenSekarangActionPerformed
+
+    private void cmbKelas2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbKelas2ActionPerformed
+        // TODO add your handling code here:
+        if (!sedangMuatCombo) muatTugas();
+    }//GEN-LAST:event_cmbKelas2ActionPerformed
+
+    private void btnPilihFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPilihFileActionPerformed
+        // TODO add your handling code here:
+        pilihFileTugas();
+    }//GEN-LAST:event_btnPilihFileActionPerformed
+
+    private void btnKirimTugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKirimTugasActionPerformed
+        // TODO add your handling code here:
+        kirimTugasTerpilih();
+    }//GEN-LAST:event_btnKirimTugasActionPerformed
+
+    private void cmbPeriode2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbPeriode2ActionPerformed
+        // TODO add your handling code here:
+        if (!sedangMuatCombo) muatKhs();
+    }//GEN-LAST:event_cmbPeriode2ActionPerformed
+
+    private void btnCetakKhsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCetakKhsActionPerformed
+        // TODO add your handling code here:
+        model.Periode p = periodeTerpilih(cmbPeriode2);
+        cetakTabel(tblKartuHasilStudi, "KHS - " + mhs.getNama() + " (" + mhs.getNim() + ")"
+            + (p == null ? "" : " - " + p.getTahunAjaran() + " " + p.getSemester()));
+    }//GEN-LAST:event_btnCetakKhsActionPerformed
+
+    private void txtNoHpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNoHpActionPerformed
+        // TODO add your handling code here:
+        txtEmail.requestFocusInWindow();
+    }//GEN-LAST:event_txtNoHpActionPerformed
+
+    private void txtEmailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtEmailActionPerformed
+        // TODO add your handling code here:
+        txaAlamat.requestFocusInWindow();
+    }//GEN-LAST:event_txtEmailActionPerformed
+
+    private void btnSimpanProfilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanProfilActionPerformed
+        // TODO add your handling code here:
+        simpanProfil();
+    }//GEN-LAST:event_btnSimpanProfilActionPerformed
+
+    private void pwdPasswordLamaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pwdPasswordLamaActionPerformed
+        // TODO add your handling code here:
+        pwdPasswordBaru.requestFocusInWindow();
+    }//GEN-LAST:event_pwdPasswordLamaActionPerformed
+
+    private void pwdPasswordBaruActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pwdPasswordBaruActionPerformed
+        // TODO add your handling code here:
+        pwdPasswordBaru.requestFocusInWindow();
+    }//GEN-LAST:event_pwdPasswordBaruActionPerformed
+
+    private void pwdKonfirmasiPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pwdKonfirmasiPasswordActionPerformed
+        // TODO add your handling code here:
+        gantiPassword();
+    }//GEN-LAST:event_pwdKonfirmasiPasswordActionPerformed
+
+    private void btnGantiPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGantiPasswordActionPerformed
+        // TODO add your handling code here:
+        gantiPassword();
+    }//GEN-LAST:event_btnGantiPasswordActionPerformed
+
     public static void main(String args[]) {
         Tema.pasang();
         java.awt.EventQueue.invokeLater(() -> new MahasiswaFrame().setVisible(true));
@@ -3338,7 +4152,6 @@ public class MahasiswaFrame extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAbsenSekarang;
-    private javax.swing.JButton btnAjukanKeDosenWali;
     private javax.swing.JButton btnAmbilKelas;
     private javax.swing.JButton btnBayar;
     private javax.swing.JButton btnCetakKhs;
@@ -3362,7 +4175,6 @@ public class MahasiswaFrame extends javax.swing.JFrame {
     private javax.swing.JLabel lblBatasAkhirStudi;
     private javax.swing.JLabel lblBatasSks;
     private javax.swing.JLabel lblCariMatakuliah;
-    private javax.swing.JLabel lblCatatanDosenWali;
     private javax.swing.JLabel lblDaftarKeaktifan;
     private javax.swing.JLabel lblDaftarTugas;
     private javax.swing.JLabel lblDashboard;
@@ -3574,7 +4386,6 @@ public class MahasiswaFrame extends javax.swing.JFrame {
     private javax.swing.JScrollPane scrRmkKst;
     private javax.swing.JScrollPane scrTugas;
     private javax.swing.JScrollPane spAlamat;
-    private javax.swing.JScrollPane spCatatanDosenWali;
     private javax.swing.JScrollPane spDaftarKeaktifan;
     private javax.swing.JScrollPane spDaftarTugas;
     private javax.swing.JScrollPane spDeskripsi;
@@ -3601,7 +4412,6 @@ public class MahasiswaFrame extends javax.swing.JFrame {
     private javax.swing.JTable tblTagihan;
     private javax.swing.JTable tblTagihanRegistrasiUlang;
     private javax.swing.JTextArea txaAlamat;
-    private javax.swing.JTextArea txaCatatanDosenWali;
     private javax.swing.JTextArea txaDeskripsi;
     private javax.swing.JTextArea txaJawabanTeks;
     private javax.swing.JTextField txtCariMatakuliah;
