@@ -7,6 +7,7 @@ package view;
  */
 public class MahasiswaFrame extends javax.swing.JFrame {
 
+<<<<<<< HEAD
    
     public MahasiswaFrame() {
         initComponents();
@@ -653,6 +654,13 @@ private void gantiPassword() {
     }
 }
 
+=======
+    public MahasiswaFrame() {
+        initComponents();
+        Tema.pasangScroll(this);
+    }
+
+>>>>>>> origin/dosen
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -761,7 +769,15 @@ private void gantiPassword() {
         tblKelasDiambilKst = new javax.swing.JTable();
         pnlAksiRmkKst2 = new javax.swing.JPanel();
         btnHapusKelas = new javax.swing.JButton();
+<<<<<<< HEAD
         btnCetakKst = new javax.swing.JButton();
+=======
+        btnAjukanKeDosenWali = new javax.swing.JButton();
+        btnCetakKst = new javax.swing.JButton();
+        lblCatatanDosenWali = new javax.swing.JLabel();
+        spCatatanDosenWali = new javax.swing.JScrollPane();
+        txaCatatanDosenWali = new javax.swing.JTextArea();
+>>>>>>> origin/dosen
         scrJadwalKuliah = new javax.swing.JScrollPane();
         pnlHalamanjadwalKuliah = new javax.swing.JPanel();
         lblJadwalKuliah = new javax.swing.JLabel();
@@ -972,6 +988,7 @@ private void gantiPassword() {
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 20);
         pnlHeader.add(lblUser, gridBagConstraints);
 
+<<<<<<< HEAD
         btnLogout.setBackground(new java.awt.Color(248, 215, 218));
         btnLogout.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnLogout.setForeground(new java.awt.Color(155, 28, 28));
@@ -983,6 +1000,14 @@ private void gantiPassword() {
                 btnLogoutActionPerformed(evt);
             }
         });
+=======
+        btnLogout.setText("Logout");
+        btnLogout.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnLogout.setBackground(new java.awt.Color(248, 215, 218));
+        btnLogout.setForeground(new java.awt.Color(155, 28, 28));
+        btnLogout.setFocusPainted(false);
+        btnLogout.setPreferredSize(new java.awt.Dimension(110, 36));
+>>>>>>> origin/dosen
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
@@ -1884,11 +1909,14 @@ private void gantiPassword() {
 
         txtCariMatakuliah.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtCariMatakuliah.setPreferredSize(new java.awt.Dimension(80, 34));
+<<<<<<< HEAD
         txtCariMatakuliah.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtCariMatakuliahActionPerformed(evt);
             }
         });
+=======
+>>>>>>> origin/dosen
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -1967,6 +1995,7 @@ private void gantiPassword() {
         pnlAksiRmkKst.setOpaque(false);
         pnlAksiRmkKst.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
+<<<<<<< HEAD
         btnAmbilKelas.setBackground(new java.awt.Color(30, 58, 110));
         btnAmbilKelas.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnAmbilKelas.setForeground(new java.awt.Color(255, 255, 255));
@@ -1978,6 +2007,14 @@ private void gantiPassword() {
                 btnAmbilKelasActionPerformed(evt);
             }
         });
+=======
+        btnAmbilKelas.setText("Ambil Kelas");
+        btnAmbilKelas.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnAmbilKelas.setBackground(new java.awt.Color(30, 58, 110));
+        btnAmbilKelas.setForeground(new java.awt.Color(255, 255, 255));
+        btnAmbilKelas.setFocusPainted(false);
+        btnAmbilKelas.setPreferredSize(new java.awt.Dimension(135, 36));
+>>>>>>> origin/dosen
         pnlAksiRmkKst.add(btnAmbilKelas);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -2032,6 +2069,7 @@ private void gantiPassword() {
         pnlAksiRmkKst2.setOpaque(false);
         pnlAksiRmkKst2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
+<<<<<<< HEAD
         btnHapusKelas.setBackground(new java.awt.Color(248, 215, 218));
         btnHapusKelas.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnHapusKelas.setForeground(new java.awt.Color(155, 28, 28));
@@ -2056,6 +2094,30 @@ private void gantiPassword() {
                 btnCetakKstActionPerformed(evt);
             }
         });
+=======
+        btnHapusKelas.setText("Hapus Kelas");
+        btnHapusKelas.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnHapusKelas.setBackground(new java.awt.Color(248, 215, 218));
+        btnHapusKelas.setForeground(new java.awt.Color(155, 28, 28));
+        btnHapusKelas.setFocusPainted(false);
+        btnHapusKelas.setPreferredSize(new java.awt.Dimension(135, 36));
+        pnlAksiRmkKst2.add(btnHapusKelas);
+
+        btnAjukanKeDosenWali.setText("Ajukan ke Dosen Wali");
+        btnAjukanKeDosenWali.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnAjukanKeDosenWali.setBackground(new java.awt.Color(15, 32, 65));
+        btnAjukanKeDosenWali.setForeground(new java.awt.Color(255, 255, 255));
+        btnAjukanKeDosenWali.setFocusPainted(false);
+        btnAjukanKeDosenWali.setPreferredSize(new java.awt.Dimension(216, 36));
+        pnlAksiRmkKst2.add(btnAjukanKeDosenWali);
+
+        btnCetakKst.setText("Cetak KST");
+        btnCetakKst.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnCetakKst.setBackground(new java.awt.Color(220, 229, 242));
+        btnCetakKst.setForeground(new java.awt.Color(15, 32, 65));
+        btnCetakKst.setFocusPainted(false);
+        btnCetakKst.setPreferredSize(new java.awt.Dimension(117, 36));
+>>>>>>> origin/dosen
         pnlAksiRmkKst2.add(btnCetakKst);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -2067,6 +2129,40 @@ private void gantiPassword() {
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 16, 0);
         pnlHalamanrmkKst.add(pnlAksiRmkKst2, gridBagConstraints);
 
+<<<<<<< HEAD
+=======
+        lblCatatanDosenWali.setText("Catatan Dosen Wali");
+        lblCatatanDosenWali.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblCatatanDosenWali.setForeground(new java.awt.Color(30, 58, 110));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 9;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 4, 0);
+        pnlHalamanrmkKst.add(lblCatatanDosenWali, gridBagConstraints);
+
+        spCatatanDosenWali.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(122, 150, 199)));
+        spCatatanDosenWali.setPreferredSize(new java.awt.Dimension(100, 60));
+
+        txaCatatanDosenWali.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txaCatatanDosenWali.setColumns(20);
+        txaCatatanDosenWali.setRows(3);
+        txaCatatanDosenWali.setLineWrap(true);
+        txaCatatanDosenWali.setWrapStyleWord(true);
+        spCatatanDosenWali.setViewportView(txaCatatanDosenWali);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 10;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 14, 0);
+        pnlHalamanrmkKst.add(spCatatanDosenWali, gridBagConstraints);
+
+>>>>>>> origin/dosen
         scrRmkKst.setViewportView(pnlHalamanrmkKst);
 
         tabMenu.addTab("RMK / KST", scrRmkKst);
@@ -2108,11 +2204,14 @@ private void gantiPassword() {
         cmbPeriode.setBackground(new java.awt.Color(255, 255, 255));
         cmbPeriode.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "-- pilih --" }));
         cmbPeriode.setPreferredSize(new java.awt.Dimension(80, 34));
+<<<<<<< HEAD
         cmbPeriode.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cmbPeriodeActionPerformed(evt);
             }
         });
+=======
+>>>>>>> origin/dosen
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -2229,11 +2328,14 @@ private void gantiPassword() {
         cmbKelas.setBackground(new java.awt.Color(255, 255, 255));
         cmbKelas.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "-- pilih --" }));
         cmbKelas.setPreferredSize(new java.awt.Dimension(80, 34));
+<<<<<<< HEAD
         cmbKelas.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cmbKelasActionPerformed(evt);
             }
         });
+=======
+>>>>>>> origin/dosen
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -2463,6 +2565,7 @@ private void gantiPassword() {
         pnlAksiPresensi.setOpaque(false);
         pnlAksiPresensi.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
+<<<<<<< HEAD
         btnAbsenSekarang.setBackground(new java.awt.Color(209, 231, 221));
         btnAbsenSekarang.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnAbsenSekarang.setForeground(new java.awt.Color(15, 81, 50));
@@ -2474,6 +2577,14 @@ private void gantiPassword() {
                 btnAbsenSekarangActionPerformed(evt);
             }
         });
+=======
+        btnAbsenSekarang.setText("Absen Sekarang");
+        btnAbsenSekarang.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnAbsenSekarang.setBackground(new java.awt.Color(209, 231, 221));
+        btnAbsenSekarang.setForeground(new java.awt.Color(15, 81, 50));
+        btnAbsenSekarang.setFocusPainted(false);
+        btnAbsenSekarang.setPreferredSize(new java.awt.Dimension(162, 36));
+>>>>>>> origin/dosen
         pnlAksiPresensi.add(btnAbsenSekarang);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -2526,11 +2637,14 @@ private void gantiPassword() {
         cmbKelas2.setBackground(new java.awt.Color(255, 255, 255));
         cmbKelas2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "-- pilih --" }));
         cmbKelas2.setPreferredSize(new java.awt.Dimension(80, 34));
+<<<<<<< HEAD
         cmbKelas2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cmbKelas2ActionPerformed(evt);
             }
         });
+=======
+>>>>>>> origin/dosen
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -2805,6 +2919,7 @@ private void gantiPassword() {
         pnlAksiTugas.setOpaque(false);
         pnlAksiTugas.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
+<<<<<<< HEAD
         btnPilihFile.setBackground(new java.awt.Color(220, 229, 242));
         btnPilihFile.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnPilihFile.setForeground(new java.awt.Color(15, 32, 65));
@@ -2816,6 +2931,14 @@ private void gantiPassword() {
                 btnPilihFileActionPerformed(evt);
             }
         });
+=======
+        btnPilihFile.setText("Pilih File");
+        btnPilihFile.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnPilihFile.setBackground(new java.awt.Color(220, 229, 242));
+        btnPilihFile.setForeground(new java.awt.Color(15, 32, 65));
+        btnPilihFile.setFocusPainted(false);
+        btnPilihFile.setPreferredSize(new java.awt.Dimension(126, 36));
+>>>>>>> origin/dosen
         pnlAksiTugas.add(btnPilihFile);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -2861,6 +2984,7 @@ private void gantiPassword() {
         pnlAksiTugas2.setOpaque(false);
         pnlAksiTugas2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
+<<<<<<< HEAD
         btnKirimTugas.setBackground(new java.awt.Color(30, 58, 110));
         btnKirimTugas.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnKirimTugas.setForeground(new java.awt.Color(255, 255, 255));
@@ -2872,6 +2996,14 @@ private void gantiPassword() {
                 btnKirimTugasActionPerformed(evt);
             }
         });
+=======
+        btnKirimTugas.setText("Kirim Tugas");
+        btnKirimTugas.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnKirimTugas.setBackground(new java.awt.Color(30, 58, 110));
+        btnKirimTugas.setForeground(new java.awt.Color(255, 255, 255));
+        btnKirimTugas.setFocusPainted(false);
+        btnKirimTugas.setPreferredSize(new java.awt.Dimension(135, 36));
+>>>>>>> origin/dosen
         pnlAksiTugas2.add(btnKirimTugas);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -2986,11 +3118,14 @@ private void gantiPassword() {
         cmbPeriode2.setBackground(new java.awt.Color(255, 255, 255));
         cmbPeriode2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "-- pilih --" }));
         cmbPeriode2.setPreferredSize(new java.awt.Dimension(80, 34));
+<<<<<<< HEAD
         cmbPeriode2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cmbPeriode2ActionPerformed(evt);
             }
         });
+=======
+>>>>>>> origin/dosen
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -3185,6 +3320,7 @@ private void gantiPassword() {
         pnlAksiKhsNilai.setOpaque(false);
         pnlAksiKhsNilai.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
+<<<<<<< HEAD
         btnCetakKhs.setBackground(new java.awt.Color(220, 229, 242));
         btnCetakKhs.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnCetakKhs.setForeground(new java.awt.Color(15, 32, 65));
@@ -3196,6 +3332,14 @@ private void gantiPassword() {
                 btnCetakKhsActionPerformed(evt);
             }
         });
+=======
+        btnCetakKhs.setText("Cetak KHS");
+        btnCetakKhs.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnCetakKhs.setBackground(new java.awt.Color(220, 229, 242));
+        btnCetakKhs.setForeground(new java.awt.Color(15, 32, 65));
+        btnCetakKhs.setFocusPainted(false);
+        btnCetakKhs.setPreferredSize(new java.awt.Dimension(117, 36));
+>>>>>>> origin/dosen
         pnlAksiKhsNilai.add(btnCetakKhs);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -3734,11 +3878,14 @@ private void gantiPassword() {
 
         txtNoHp.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtNoHp.setPreferredSize(new java.awt.Dimension(80, 34));
+<<<<<<< HEAD
         txtNoHp.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtNoHpActionPerformed(evt);
             }
         });
+=======
+>>>>>>> origin/dosen
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -3762,11 +3909,14 @@ private void gantiPassword() {
 
         txtEmail.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtEmail.setPreferredSize(new java.awt.Dimension(80, 34));
+<<<<<<< HEAD
         txtEmail.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtEmailActionPerformed(evt);
             }
         });
+=======
+>>>>>>> origin/dosen
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
@@ -3800,10 +3950,17 @@ private void gantiPassword() {
         spAlamat.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(122, 150, 199)));
         spAlamat.setPreferredSize(new java.awt.Dimension(100, 60));
 
+<<<<<<< HEAD
         txaAlamat.setColumns(20);
         txaAlamat.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txaAlamat.setLineWrap(true);
         txaAlamat.setRows(3);
+=======
+        txaAlamat.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txaAlamat.setColumns(20);
+        txaAlamat.setRows(3);
+        txaAlamat.setLineWrap(true);
+>>>>>>> origin/dosen
         txaAlamat.setWrapStyleWord(true);
         spAlamat.setViewportView(txaAlamat);
 
@@ -3819,6 +3976,7 @@ private void gantiPassword() {
         pnlAksiProfil.setOpaque(false);
         pnlAksiProfil.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
+<<<<<<< HEAD
         btnSimpanProfil.setBackground(new java.awt.Color(30, 58, 110));
         btnSimpanProfil.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnSimpanProfil.setForeground(new java.awt.Color(255, 255, 255));
@@ -3830,6 +3988,14 @@ private void gantiPassword() {
                 btnSimpanProfilActionPerformed(evt);
             }
         });
+=======
+        btnSimpanProfil.setText("Simpan Profil");
+        btnSimpanProfil.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnSimpanProfil.setBackground(new java.awt.Color(30, 58, 110));
+        btnSimpanProfil.setForeground(new java.awt.Color(255, 255, 255));
+        btnSimpanProfil.setFocusPainted(false);
+        btnSimpanProfil.setPreferredSize(new java.awt.Dimension(153, 36));
+>>>>>>> origin/dosen
         pnlAksiProfil.add(btnSimpanProfil);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -3878,11 +4044,14 @@ private void gantiPassword() {
 
         pwdPasswordLama.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         pwdPasswordLama.setPreferredSize(new java.awt.Dimension(80, 34));
+<<<<<<< HEAD
         pwdPasswordLama.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 pwdPasswordLamaActionPerformed(evt);
             }
         });
+=======
+>>>>>>> origin/dosen
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -3906,11 +4075,14 @@ private void gantiPassword() {
 
         pwdPasswordBaru.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         pwdPasswordBaru.setPreferredSize(new java.awt.Dimension(80, 34));
+<<<<<<< HEAD
         pwdPasswordBaru.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 pwdPasswordBaruActionPerformed(evt);
             }
         });
+=======
+>>>>>>> origin/dosen
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
@@ -3934,11 +4106,14 @@ private void gantiPassword() {
 
         pwdKonfirmasiPassword.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         pwdKonfirmasiPassword.setPreferredSize(new java.awt.Dimension(80, 34));
+<<<<<<< HEAD
         pwdKonfirmasiPassword.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 pwdKonfirmasiPasswordActionPerformed(evt);
             }
         });
+=======
+>>>>>>> origin/dosen
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 1;
@@ -3960,6 +4135,7 @@ private void gantiPassword() {
         pnlAksiGantiPassword.setOpaque(false);
         pnlAksiGantiPassword.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
 
+<<<<<<< HEAD
         btnGantiPassword.setBackground(new java.awt.Color(30, 58, 110));
         btnGantiPassword.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnGantiPassword.setForeground(new java.awt.Color(255, 255, 255));
@@ -3971,6 +4147,14 @@ private void gantiPassword() {
                 btnGantiPasswordActionPerformed(evt);
             }
         });
+=======
+        btnGantiPassword.setText("Ganti Password");
+        btnGantiPassword.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnGantiPassword.setBackground(new java.awt.Color(30, 58, 110));
+        btnGantiPassword.setForeground(new java.awt.Color(255, 255, 255));
+        btnGantiPassword.setFocusPainted(false);
+        btnGantiPassword.setPreferredSize(new java.awt.Dimension(162, 36));
+>>>>>>> origin/dosen
         pnlAksiGantiPassword.add(btnGantiPassword);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -4029,6 +4213,7 @@ private void gantiPassword() {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
+<<<<<<< HEAD
     private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
         // TODO add your handling code here:
         int jawab = javax.swing.JOptionPane.showConfirmDialog(this,
@@ -4145,6 +4330,8 @@ private void gantiPassword() {
         gantiPassword();
     }//GEN-LAST:event_btnGantiPasswordActionPerformed
 
+=======
+>>>>>>> origin/dosen
     public static void main(String args[]) {
         Tema.pasang();
         java.awt.EventQueue.invokeLater(() -> new MahasiswaFrame().setVisible(true));
@@ -4152,6 +4339,10 @@ private void gantiPassword() {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAbsenSekarang;
+<<<<<<< HEAD
+=======
+    private javax.swing.JButton btnAjukanKeDosenWali;
+>>>>>>> origin/dosen
     private javax.swing.JButton btnAmbilKelas;
     private javax.swing.JButton btnBayar;
     private javax.swing.JButton btnCetakKhs;
@@ -4175,6 +4366,10 @@ private void gantiPassword() {
     private javax.swing.JLabel lblBatasAkhirStudi;
     private javax.swing.JLabel lblBatasSks;
     private javax.swing.JLabel lblCariMatakuliah;
+<<<<<<< HEAD
+=======
+    private javax.swing.JLabel lblCatatanDosenWali;
+>>>>>>> origin/dosen
     private javax.swing.JLabel lblDaftarKeaktifan;
     private javax.swing.JLabel lblDaftarTugas;
     private javax.swing.JLabel lblDashboard;
@@ -4386,6 +4581,10 @@ private void gantiPassword() {
     private javax.swing.JScrollPane scrRmkKst;
     private javax.swing.JScrollPane scrTugas;
     private javax.swing.JScrollPane spAlamat;
+<<<<<<< HEAD
+=======
+    private javax.swing.JScrollPane spCatatanDosenWali;
+>>>>>>> origin/dosen
     private javax.swing.JScrollPane spDaftarKeaktifan;
     private javax.swing.JScrollPane spDaftarTugas;
     private javax.swing.JScrollPane spDeskripsi;
@@ -4412,6 +4611,10 @@ private void gantiPassword() {
     private javax.swing.JTable tblTagihan;
     private javax.swing.JTable tblTagihanRegistrasiUlang;
     private javax.swing.JTextArea txaAlamat;
+<<<<<<< HEAD
+=======
+    private javax.swing.JTextArea txaCatatanDosenWali;
+>>>>>>> origin/dosen
     private javax.swing.JTextArea txaDeskripsi;
     private javax.swing.JTextArea txaJawabanTeks;
     private javax.swing.JTextField txtCariMatakuliah;

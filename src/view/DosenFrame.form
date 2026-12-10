@@ -99,6 +99,7 @@
         </Component>
         <Component class="javax.swing.JButton" name="btnLogout">
           <Properties>
+<<<<<<< HEAD
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="da" green="d7" red="f8" type="rgb"/>
             </Property>
@@ -109,14 +110,29 @@
               <Color blue="1c" green="1c" red="9b" type="rgb"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Logout"/>
+=======
+            <Property name="text" type="java.lang.String" value="Logout"/>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="13" style="1"/>
+            </Property>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="da" green="d7" red="f8" type="rgb"/>
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="1c" green="1c" red="9b" type="rgb"/>
+            </Property>
+>>>>>>> origin/dosen
             <Property name="focusPainted" type="boolean" value="false"/>
             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
               <Dimension value="[110, 36]"/>
             </Property>
           </Properties>
+<<<<<<< HEAD
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnLogoutActionPerformed"/>
           </Events>
+=======
+>>>>>>> origin/dosen
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
               <GridBagConstraints gridX="2" gridY="0" gridWidth="1" gridHeight="2" fill="0" ipadX="0" ipadY="0" insetsTop="0" insetsLeft="0" insetsBottom="0" insetsRight="0" anchor="13" weightX="0.0" weightY="0.0"/>
@@ -867,9 +883,12 @@
                           <Dimension value="[80, 34]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbPeriodeActionPerformed"/>
                       </Events>
+=======
+>>>>>>> origin/dosen
                       <AuxValues>
                         <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
                       </AuxValues>
@@ -915,9 +934,12 @@
                           <Dimension value="[80, 34]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbStatusPerwalianActionPerformed"/>
                       </Events>
+=======
+>>>>>>> origin/dosen
                       <AuxValues>
                         <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
                       </AuxValues>
@@ -992,6 +1014,7 @@
                             <Column editable="true" title="Status Semester" type="java.lang.Object"/>
                           </Table>
                         </Property>
+<<<<<<< HEAD
                         <Property name="fillsViewportHeight" type="boolean" value="true"/>
                         <Property name="gridColor" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="f2" green="e5" red="dc" type="rgb"/>
@@ -1000,6 +1023,16 @@
                         <Property name="selectionBackground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="c7" green="96" red="7a" type="rgb"/>
                         </Property>
+=======
+                        <Property name="rowHeight" type="int" value="30"/>
+                        <Property name="gridColor" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="f2" green="e5" red="dc" type="rgb"/>
+                        </Property>
+                        <Property name="selectionBackground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="c7" green="96" red="7a" type="rgb"/>
+                        </Property>
+                        <Property name="fillsViewportHeight" type="boolean" value="true"/>
+>>>>>>> origin/dosen
                       </Properties>
                     </Component>
                   </SubComponents>
@@ -1106,12 +1139,21 @@
                   <SubComponents>
                     <Component class="javax.swing.JTextArea" name="txaCatatanWali">
                       <Properties>
+<<<<<<< HEAD
                         <Property name="columns" type="int" value="20"/>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Segoe UI" size="14" style="0"/>
                         </Property>
                         <Property name="lineWrap" type="boolean" value="true"/>
                         <Property name="rows" type="int" value="3"/>
+=======
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="14" style="0"/>
+                        </Property>
+                        <Property name="columns" type="int" value="20"/>
+                        <Property name="rows" type="int" value="3"/>
+                        <Property name="lineWrap" type="boolean" value="true"/>
+>>>>>>> origin/dosen
                         <Property name="wrapStyleWord" type="boolean" value="true"/>
                       </Properties>
                     </Component>
@@ -1135,6 +1177,7 @@
                   <SubComponents>
                     <Component class="javax.swing.JButton" name="btnSetujui">
                       <Properties>
+<<<<<<< HEAD
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="dd" green="e7" red="d1" type="rgb"/>
                         </Property>
@@ -1145,11 +1188,24 @@
                           <Color blue="32" green="51" red="f" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Setujui"/>
+=======
+                        <Property name="text" type="java.lang.String" value="Setujui"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="1"/>
+                        </Property>
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="dd" green="e7" red="d1" type="rgb"/>
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="32" green="51" red="f" type="rgb"/>
+                        </Property>
+>>>>>>> origin/dosen
                         <Property name="focusPainted" type="boolean" value="false"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[110, 36]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSetujuiActionPerformed"/>
                       </Events>
@@ -1166,14 +1222,32 @@
                           <Color blue="1c" green="1c" red="9b" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Tolak"/>
+=======
+                    </Component>
+                    <Component class="javax.swing.JButton" name="btnTolak">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="Tolak"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="1"/>
+                        </Property>
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="da" green="d7" red="f8" type="rgb"/>
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="1c" green="1c" red="9b" type="rgb"/>
+                        </Property>
+>>>>>>> origin/dosen
                         <Property name="focusPainted" type="boolean" value="false"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[110, 36]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnTolakActionPerformed"/>
                       </Events>
+=======
+>>>>>>> origin/dosen
                     </Component>
                   </SubComponents>
                 </Container>
@@ -1272,9 +1346,12 @@
                           <Dimension value="[80, 34]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbKelasActionPerformed"/>
                       </Events>
+=======
+>>>>>>> origin/dosen
                       <AuxValues>
                         <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
                       </AuxValues>
@@ -1381,9 +1458,12 @@
                                   <Dimension value="[80, 34]"/>
                                 </Property>
                               </Properties>
+<<<<<<< HEAD
                               <Events>
                                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtPertemuanKeActionPerformed"/>
                               </Events>
+=======
+>>>>>>> origin/dosen
                               <Constraints>
                                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
                                   <GridBagConstraints gridX="0" gridY="1" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="0" insetsLeft="0" insetsBottom="12" insetsRight="16" anchor="17" weightX="1.0" weightY="0.0"/>
@@ -1415,9 +1495,12 @@
                                   <Dimension value="[80, 34]"/>
                                 </Property>
                               </Properties>
+<<<<<<< HEAD
                               <Events>
                                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtTanggalYyyyMmDdActionPerformed"/>
                               </Events>
+=======
+>>>>>>> origin/dosen
                               <Constraints>
                                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
                                   <GridBagConstraints gridX="1" gridY="1" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="0" insetsLeft="0" insetsBottom="12" insetsRight="16" anchor="17" weightX="1.0" weightY="0.0"/>
@@ -1459,9 +1542,12 @@
                                   <Dimension value="[80, 34]"/>
                                 </Property>
                               </Properties>
+<<<<<<< HEAD
                               <Events>
                                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbStatusAbsenActionPerformed"/>
                               </Events>
+=======
+>>>>>>> origin/dosen
                               <AuxValues>
                                 <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
                               </AuxValues>
@@ -1496,9 +1582,12 @@
                                   <Dimension value="[80, 34]"/>
                                 </Property>
                               </Properties>
+<<<<<<< HEAD
                               <Events>
                                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtWaktuBukaActionPerformed"/>
                               </Events>
+=======
+>>>>>>> origin/dosen
                               <Constraints>
                                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
                                   <GridBagConstraints gridX="0" gridY="3" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="0" insetsLeft="0" insetsBottom="12" insetsRight="16" anchor="17" weightX="1.0" weightY="0.0"/>
@@ -1530,9 +1619,12 @@
                                   <Dimension value="[80, 34]"/>
                                 </Property>
                               </Properties>
+<<<<<<< HEAD
                               <Events>
                                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtWaktuTutupActionPerformed"/>
                               </Events>
+=======
+>>>>>>> origin/dosen
                               <Constraints>
                                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
                                   <GridBagConstraints gridX="1" gridY="3" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="0" insetsLeft="0" insetsBottom="12" insetsRight="16" anchor="17" weightX="1.0" weightY="0.0"/>
@@ -1580,12 +1672,21 @@
                           <SubComponents>
                             <Component class="javax.swing.JTextArea" name="txaMateri">
                               <Properties>
+<<<<<<< HEAD
                                 <Property name="columns" type="int" value="20"/>
                                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                   <Font name="Segoe UI" size="14" style="0"/>
                                 </Property>
                                 <Property name="lineWrap" type="boolean" value="true"/>
                                 <Property name="rows" type="int" value="3"/>
+=======
+                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                  <Font name="Segoe UI" size="14" style="0"/>
+                                </Property>
+                                <Property name="columns" type="int" value="20"/>
+                                <Property name="rows" type="int" value="3"/>
+                                <Property name="lineWrap" type="boolean" value="true"/>
+>>>>>>> origin/dosen
                                 <Property name="wrapStyleWord" type="boolean" value="true"/>
                               </Properties>
                             </Component>
@@ -1623,6 +1724,7 @@
                   <SubComponents>
                     <Component class="javax.swing.JButton" name="btnSimpanPertemuan">
                       <Properties>
+<<<<<<< HEAD
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="6e" green="3a" red="1e" type="rgb"/>
                         </Property>
@@ -1633,11 +1735,24 @@
                           <Color blue="ff" green="ff" red="ff" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Simpan Pertemuan"/>
+=======
+                        <Property name="text" type="java.lang.String" value="Simpan Pertemuan"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="1"/>
+                        </Property>
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="6e" green="3a" red="1e" type="rgb"/>
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                        </Property>
+>>>>>>> origin/dosen
                         <Property name="focusPainted" type="boolean" value="false"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[180, 36]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSimpanPertemuanActionPerformed"/>
                       </Events>
@@ -1654,11 +1769,27 @@
                           <Color blue="32" green="51" red="f" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Buka Absen"/>
+=======
+                    </Component>
+                    <Component class="javax.swing.JButton" name="btnBukaAbsen">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="Buka Absen"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="1"/>
+                        </Property>
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="dd" green="e7" red="d1" type="rgb"/>
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="32" green="51" red="f" type="rgb"/>
+                        </Property>
+>>>>>>> origin/dosen
                         <Property name="focusPainted" type="boolean" value="false"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[126, 36]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnBukaAbsenActionPerformed"/>
                       </Events>
@@ -1675,14 +1806,32 @@
                           <Color blue="1c" green="1c" red="9b" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Tutup Absen"/>
+=======
+                    </Component>
+                    <Component class="javax.swing.JButton" name="btnTutupAbsen">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="Tutup Absen"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="1"/>
+                        </Property>
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="da" green="d7" red="f8" type="rgb"/>
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="1c" green="1c" red="9b" type="rgb"/>
+                        </Property>
+>>>>>>> origin/dosen
                         <Property name="focusPainted" type="boolean" value="false"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[135, 36]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnTutupAbsenActionPerformed"/>
                       </Events>
+=======
+>>>>>>> origin/dosen
                     </Component>
                   </SubComponents>
                 </Container>
@@ -1845,9 +1994,12 @@
                           <Dimension value="[80, 34]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbKelas2ActionPerformed"/>
                       </Events>
+=======
+>>>>>>> origin/dosen
                       <AuxValues>
                         <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
                       </AuxValues>
@@ -1890,9 +2042,12 @@
                           <Dimension value="[80, 34]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbPertemuanActionPerformed"/>
                       </Events>
+=======
+>>>>>>> origin/dosen
                       <AuxValues>
                         <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
                       </AuxValues>
@@ -2251,9 +2406,12 @@
                           <Dimension value="[80, 34]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbUbahStatusActionPerformed"/>
                       </Events>
+=======
+>>>>>>> origin/dosen
                       <AuxValues>
                         <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
                       </AuxValues>
@@ -2288,9 +2446,12 @@
                           <Dimension value="[80, 34]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtKeteranganActionPerformed"/>
                       </Events>
+=======
+>>>>>>> origin/dosen
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
                           <GridBagConstraints gridX="1" gridY="1" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="0" insetsLeft="0" insetsBottom="12" insetsRight="16" anchor="17" weightX="1.0" weightY="0.0"/>
@@ -2327,6 +2488,7 @@
                   <SubComponents>
                     <Component class="javax.swing.JButton" name="btnSimpanPresensi">
                       <Properties>
+<<<<<<< HEAD
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="6e" green="3a" red="1e" type="rgb"/>
                         </Property>
@@ -2337,14 +2499,29 @@
                           <Color blue="ff" green="ff" red="ff" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Simpan Presensi"/>
+=======
+                        <Property name="text" type="java.lang.String" value="Simpan Presensi"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="1"/>
+                        </Property>
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="6e" green="3a" red="1e" type="rgb"/>
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                        </Property>
+>>>>>>> origin/dosen
                         <Property name="focusPainted" type="boolean" value="false"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[171, 36]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSimpanPresensiActionPerformed"/>
                       </Events>
+=======
+>>>>>>> origin/dosen
                     </Component>
                   </SubComponents>
                 </Container>
@@ -2443,9 +2620,12 @@
                           <Dimension value="[80, 34]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbKelas3ActionPerformed"/>
                       </Events>
+=======
+>>>>>>> origin/dosen
                       <AuxValues>
                         <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
                       </AuxValues>
@@ -2552,9 +2732,12 @@
                                   <Dimension value="[80, 34]"/>
                                 </Property>
                               </Properties>
+<<<<<<< HEAD
                               <Events>
                                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtJudulActionPerformed"/>
                               </Events>
+=======
+>>>>>>> origin/dosen
                               <Constraints>
                                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
                                   <GridBagConstraints gridX="0" gridY="1" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="0" insetsLeft="0" insetsBottom="12" insetsRight="16" anchor="17" weightX="1.0" weightY="0.0"/>
@@ -2586,9 +2769,12 @@
                                   <Dimension value="[80, 34]"/>
                                 </Property>
                               </Properties>
+<<<<<<< HEAD
                               <Events>
                                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtDeadlineYyyyMmDdHhMmActionPerformed"/>
                               </Events>
+=======
+>>>>>>> origin/dosen
                               <Constraints>
                                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
                                   <GridBagConstraints gridX="1" gridY="1" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="0" insetsLeft="0" insetsBottom="12" insetsRight="16" anchor="17" weightX="1.0" weightY="0.0"/>
@@ -2620,9 +2806,12 @@
                                   <Dimension value="[80, 34]"/>
                                 </Property>
                               </Properties>
+<<<<<<< HEAD
                               <Events>
                                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtBobotActionPerformed"/>
                               </Events>
+=======
+>>>>>>> origin/dosen
                               <Constraints>
                                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
                                   <GridBagConstraints gridX="2" gridY="1" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="0" insetsLeft="0" insetsBottom="12" insetsRight="0" anchor="17" weightX="1.0" weightY="0.0"/>
@@ -2663,9 +2852,12 @@
                                   <Dimension value="[80, 34]"/>
                                 </Property>
                               </Properties>
+<<<<<<< HEAD
                               <Events>
                                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbTipePengumpulanActionPerformed"/>
                               </Events>
+=======
+>>>>>>> origin/dosen
                               <AuxValues>
                                 <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
                               </AuxValues>
@@ -2700,9 +2892,12 @@
                                   <Dimension value="[80, 34]"/>
                                 </Property>
                               </Properties>
+<<<<<<< HEAD
                               <Events>
                                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtFormatFileActionPerformed"/>
                               </Events>
+=======
+>>>>>>> origin/dosen
                               <Constraints>
                                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
                                   <GridBagConstraints gridX="1" gridY="3" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="0" insetsLeft="0" insetsBottom="12" insetsRight="16" anchor="17" weightX="1.0" weightY="0.0"/>
@@ -2734,9 +2929,12 @@
                                   <Dimension value="[80, 34]"/>
                                 </Property>
                               </Properties>
+<<<<<<< HEAD
                               <Events>
                                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtMaxSizeMbActionPerformed"/>
                               </Events>
+=======
+>>>>>>> origin/dosen
                               <Constraints>
                                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
                                   <GridBagConstraints gridX="2" gridY="3" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="0" insetsLeft="0" insetsBottom="12" insetsRight="0" anchor="17" weightX="1.0" weightY="0.0"/>
@@ -2784,12 +2982,21 @@
                           <SubComponents>
                             <Component class="javax.swing.JTextArea" name="txaDeskripsi">
                               <Properties>
+<<<<<<< HEAD
                                 <Property name="columns" type="int" value="20"/>
                                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                   <Font name="Segoe UI" size="14" style="0"/>
                                 </Property>
                                 <Property name="lineWrap" type="boolean" value="true"/>
                                 <Property name="rows" type="int" value="3"/>
+=======
+                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                  <Font name="Segoe UI" size="14" style="0"/>
+                                </Property>
+                                <Property name="columns" type="int" value="20"/>
+                                <Property name="rows" type="int" value="3"/>
+                                <Property name="lineWrap" type="boolean" value="true"/>
+>>>>>>> origin/dosen
                                 <Property name="wrapStyleWord" type="boolean" value="true"/>
                               </Properties>
                             </Component>
@@ -2827,6 +3034,7 @@
                   <SubComponents>
                     <Component class="javax.swing.JButton" name="btnSimpanTugas">
                       <Properties>
+<<<<<<< HEAD
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="6e" green="3a" red="1e" type="rgb"/>
                         </Property>
@@ -2837,11 +3045,24 @@
                           <Color blue="ff" green="ff" red="ff" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Simpan Tugas"/>
+=======
+                        <Property name="text" type="java.lang.String" value="Simpan Tugas"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="1"/>
+                        </Property>
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="6e" green="3a" red="1e" type="rgb"/>
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                        </Property>
+>>>>>>> origin/dosen
                         <Property name="focusPainted" type="boolean" value="false"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[144, 36]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSimpanTugasActionPerformed"/>
                       </Events>
@@ -2858,14 +3079,32 @@
                           <Color blue="1c" green="1c" red="9b" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Hapus"/>
+=======
+                    </Component>
+                    <Component class="javax.swing.JButton" name="btnHapus">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="Hapus"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="1"/>
+                        </Property>
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="da" green="d7" red="f8" type="rgb"/>
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="1c" green="1c" red="9b" type="rgb"/>
+                        </Property>
+>>>>>>> origin/dosen
                         <Property name="focusPainted" type="boolean" value="false"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[110, 36]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnHapusActionPerformed"/>
                       </Events>
+=======
+>>>>>>> origin/dosen
                     </Component>
                   </SubComponents>
                 </Container>
@@ -3033,9 +3272,12 @@
                           <Dimension value="[80, 34]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtNilaiActionPerformed"/>
                       </Events>
+=======
+>>>>>>> origin/dosen
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
                           <GridBagConstraints gridX="0" gridY="1" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="0" insetsLeft="0" insetsBottom="12" insetsRight="16" anchor="17" weightX="1.0" weightY="0.0"/>
@@ -3067,9 +3309,12 @@
                           <Dimension value="[80, 34]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtKomentarActionPerformed"/>
                       </Events>
+=======
+>>>>>>> origin/dosen
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
                           <GridBagConstraints gridX="1" gridY="1" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="0" insetsLeft="0" insetsBottom="12" insetsRight="0" anchor="17" weightX="1.0" weightY="0.0"/>
@@ -3096,6 +3341,7 @@
                   <SubComponents>
                     <Component class="javax.swing.JButton" name="btnSimpanNilaiTugas">
                       <Properties>
+<<<<<<< HEAD
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="6e" green="3a" red="1e" type="rgb"/>
                         </Property>
@@ -3106,11 +3352,24 @@
                           <Color blue="ff" green="ff" red="ff" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Simpan Nilai Tugas"/>
+=======
+                        <Property name="text" type="java.lang.String" value="Simpan Nilai Tugas"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="1"/>
+                        </Property>
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="6e" green="3a" red="1e" type="rgb"/>
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                        </Property>
+>>>>>>> origin/dosen
                         <Property name="focusPainted" type="boolean" value="false"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[198, 36]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSimpanNilaiTugasActionPerformed"/>
                       </Events>
@@ -3127,14 +3386,32 @@
                           <Color blue="41" green="20" red="f" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Buka File"/>
+=======
+                    </Component>
+                    <Component class="javax.swing.JButton" name="btnBukaFile">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="Buka File"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="1"/>
+                        </Property>
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="f2" green="e5" red="dc" type="rgb"/>
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="41" green="20" red="f" type="rgb"/>
+                        </Property>
+>>>>>>> origin/dosen
                         <Property name="focusPainted" type="boolean" value="false"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[117, 36]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnBukaFileActionPerformed"/>
                       </Events>
+=======
+>>>>>>> origin/dosen
                     </Component>
                   </SubComponents>
                 </Container>
@@ -3233,9 +3510,12 @@
                           <Dimension value="[80, 34]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbKelas4ActionPerformed"/>
                       </Events>
+=======
+>>>>>>> origin/dosen
                       <AuxValues>
                         <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
                       </AuxValues>
@@ -3367,9 +3647,12 @@
                           <Dimension value="[80, 34]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtNilaiAngkaActionPerformed"/>
                       </Events>
+=======
+>>>>>>> origin/dosen
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
                           <GridBagConstraints gridX="0" gridY="1" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="0" insetsLeft="0" insetsBottom="12" insetsRight="16" anchor="17" weightX="1.0" weightY="0.0"/>
@@ -3441,6 +3724,7 @@
                   <SubComponents>
                     <Component class="javax.swing.JButton" name="btnSimpanDraft">
                       <Properties>
+<<<<<<< HEAD
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="6e" green="3a" red="1e" type="rgb"/>
                         </Property>
@@ -3451,11 +3735,24 @@
                           <Color blue="ff" green="ff" red="ff" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Simpan Draft"/>
+=======
+                        <Property name="text" type="java.lang.String" value="Simpan Draft"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="1"/>
+                        </Property>
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="6e" green="3a" red="1e" type="rgb"/>
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                        </Property>
+>>>>>>> origin/dosen
                         <Property name="focusPainted" type="boolean" value="false"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[144, 36]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSimpanDraftActionPerformed"/>
                       </Events>
@@ -3472,14 +3769,32 @@
                           <Color blue="1c" green="1c" red="9b" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Kunci Nilai"/>
+=======
+                    </Component>
+                    <Component class="javax.swing.JButton" name="btnKunciNilai">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="Kunci Nilai"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="1"/>
+                        </Property>
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="da" green="d7" red="f8" type="rgb"/>
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="1c" green="1c" red="9b" type="rgb"/>
+                        </Property>
+>>>>>>> origin/dosen
                         <Property name="focusPainted" type="boolean" value="false"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[135, 36]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnKunciNilaiActionPerformed"/>
                       </Events>
+=======
+>>>>>>> origin/dosen
                     </Component>
                   </SubComponents>
                 </Container>
@@ -3678,9 +3993,12 @@
                                   <Dimension value="[80, 34]"/>
                                 </Property>
                               </Properties>
+<<<<<<< HEAD
                               <Events>
                                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbMahasiswaActionPerformed"/>
                               </Events>
+=======
+>>>>>>> origin/dosen
                               <AuxValues>
                                 <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
                               </AuxValues>
@@ -3723,9 +4041,12 @@
                                   <Dimension value="[80, 34]"/>
                                 </Property>
                               </Properties>
+<<<<<<< HEAD
                               <Events>
                                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbPeriode2ActionPerformed"/>
                               </Events>
+=======
+>>>>>>> origin/dosen
                               <AuxValues>
                                 <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
                               </AuxValues>
@@ -3760,9 +4081,12 @@
                                   <Dimension value="[80, 34]"/>
                                 </Property>
                               </Properties>
+<<<<<<< HEAD
                               <Events>
                                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtNamaKegiatanActionPerformed"/>
                               </Events>
+=======
+>>>>>>> origin/dosen
                               <Constraints>
                                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
                                   <GridBagConstraints gridX="2" gridY="1" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="0" insetsLeft="0" insetsBottom="12" insetsRight="0" anchor="17" weightX="1.0" weightY="0.0"/>
@@ -3806,9 +4130,12 @@
                                   <Dimension value="[80, 34]"/>
                                 </Property>
                               </Properties>
+<<<<<<< HEAD
                               <Events>
                                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbTingkatActionPerformed"/>
                               </Events>
+=======
+>>>>>>> origin/dosen
                               <AuxValues>
                                 <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
                               </AuxValues>
@@ -3843,9 +4170,12 @@
                                   <Dimension value="[80, 34]"/>
                                 </Property>
                               </Properties>
+<<<<<<< HEAD
                               <Events>
                                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtPoinActionPerformed"/>
                               </Events>
+=======
+>>>>>>> origin/dosen
                               <Constraints>
                                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
                                   <GridBagConstraints gridX="1" gridY="3" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="0" insetsLeft="0" insetsBottom="12" insetsRight="16" anchor="17" weightX="1.0" weightY="0.0"/>
@@ -3886,6 +4216,7 @@
                   <SubComponents>
                     <Component class="javax.swing.JButton" name="btnSimpan">
                       <Properties>
+<<<<<<< HEAD
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="6e" green="3a" red="1e" type="rgb"/>
                         </Property>
@@ -3896,11 +4227,24 @@
                           <Color blue="ff" green="ff" red="ff" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Simpan"/>
+=======
+                        <Property name="text" type="java.lang.String" value="Simpan"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="1"/>
+                        </Property>
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="6e" green="3a" red="1e" type="rgb"/>
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                        </Property>
+>>>>>>> origin/dosen
                         <Property name="focusPainted" type="boolean" value="false"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[110, 36]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSimpanActionPerformed"/>
                       </Events>
@@ -3917,14 +4261,32 @@
                           <Color blue="1c" green="1c" red="9b" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Hapus"/>
+=======
+                    </Component>
+                    <Component class="javax.swing.JButton" name="btnHapus2">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="Hapus"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="1"/>
+                        </Property>
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="da" green="d7" red="f8" type="rgb"/>
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="1c" green="1c" red="9b" type="rgb"/>
+                        </Property>
+>>>>>>> origin/dosen
                         <Property name="focusPainted" type="boolean" value="false"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[110, 36]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnHapus2ActionPerformed"/>
                       </Events>
+=======
+>>>>>>> origin/dosen
                     </Component>
                   </SubComponents>
                 </Container>
@@ -4198,9 +4560,12 @@
                           <Dimension value="[80, 34]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtEmailActionPerformed"/>
                       </Events>
+=======
+>>>>>>> origin/dosen
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
                           <GridBagConstraints gridX="0" gridY="1" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="0" insetsLeft="0" insetsBottom="12" insetsRight="16" anchor="17" weightX="1.0" weightY="0.0"/>
@@ -4232,9 +4597,12 @@
                           <Dimension value="[80, 34]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtNoHpActionPerformed"/>
                       </Events>
+=======
+>>>>>>> origin/dosen
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
                           <GridBagConstraints gridX="1" gridY="1" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="0" insetsLeft="0" insetsBottom="12" insetsRight="0" anchor="17" weightX="1.0" weightY="0.0"/>
@@ -4261,6 +4629,7 @@
                   <SubComponents>
                     <Component class="javax.swing.JButton" name="btnSimpanProfil">
                       <Properties>
+<<<<<<< HEAD
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="6e" green="3a" red="1e" type="rgb"/>
                         </Property>
@@ -4271,14 +4640,29 @@
                           <Color blue="ff" green="ff" red="ff" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Simpan Profil"/>
+=======
+                        <Property name="text" type="java.lang.String" value="Simpan Profil"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="1"/>
+                        </Property>
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="6e" green="3a" red="1e" type="rgb"/>
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                        </Property>
+>>>>>>> origin/dosen
                         <Property name="focusPainted" type="boolean" value="false"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[153, 36]"/>
                         </Property>
                       </Properties>
+<<<<<<< HEAD
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSimpanProfilActionPerformed"/>
                       </Events>
+=======
+>>>>>>> origin/dosen
                     </Component>
                   </SubComponents>
                 </Container>
@@ -4373,9 +4757,12 @@
                                   <Dimension value="[80, 34]"/>
                                 </Property>
                               </Properties>
+<<<<<<< HEAD
                               <Events>
                                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="pwdPasswordLamaActionPerformed"/>
                               </Events>
+=======
+>>>>>>> origin/dosen
                               <Constraints>
                                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
                                   <GridBagConstraints gridX="0" gridY="1" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="0" insetsLeft="0" insetsBottom="12" insetsRight="16" anchor="17" weightX="1.0" weightY="0.0"/>
@@ -4407,9 +4794,12 @@
                                   <Dimension value="[80, 34]"/>
                                 </Property>
                               </Properties>
+<<<<<<< HEAD
                               <Events>
                                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="pwdPasswordBaruActionPerformed"/>
                               </Events>
+=======
+>>>>>>> origin/dosen
                               <Constraints>
                                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
                                   <GridBagConstraints gridX="1" gridY="1" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="0" insetsLeft="0" insetsBottom="12" insetsRight="16" anchor="17" weightX="1.0" weightY="0.0"/>
@@ -4441,9 +4831,12 @@
                                   <Dimension value="[80, 34]"/>
                                 </Property>
                               </Properties>
+<<<<<<< HEAD
                               <Events>
                                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="pwdKonfirmasiPasswordActionPerformed"/>
                               </Events>
+=======
+>>>>>>> origin/dosen
                               <Constraints>
                                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
                                   <GridBagConstraints gridX="2" gridY="1" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="0" insetsLeft="0" insetsBottom="12" insetsRight="0" anchor="17" weightX="1.0" weightY="0.0"/>
@@ -4470,6 +4863,7 @@
                           <SubComponents>
                             <Component class="javax.swing.JButton" name="btnGantiPassword">
                               <Properties>
+<<<<<<< HEAD
                                 <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                                   <Color blue="6e" green="3a" red="1e" type="rgb"/>
                                 </Property>
@@ -4480,14 +4874,29 @@
                                   <Color blue="ff" green="ff" red="ff" type="rgb"/>
                                 </Property>
                                 <Property name="text" type="java.lang.String" value="Ganti Password"/>
+=======
+                                <Property name="text" type="java.lang.String" value="Ganti Password"/>
+                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                  <Font name="Segoe UI" size="13" style="1"/>
+                                </Property>
+                                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                  <Color blue="6e" green="3a" red="1e" type="rgb"/>
+                                </Property>
+                                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                  <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                                </Property>
+>>>>>>> origin/dosen
                                 <Property name="focusPainted" type="boolean" value="false"/>
                                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                                   <Dimension value="[162, 36]"/>
                                 </Property>
                               </Properties>
+<<<<<<< HEAD
                               <Events>
                                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnGantiPasswordActionPerformed"/>
                               </Events>
+=======
+>>>>>>> origin/dosen
                             </Component>
                           </SubComponents>
                         </Container>
